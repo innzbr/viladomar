@@ -63,10 +63,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <Link href="#contato" className="inline-flex h-12 items-center rounded-full px-6 ring-1 ring-white/60">{t.hero.cta2}</Link>
           </div>
           <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-white/20 pt-6 sm:grid-cols-4">
-            <div><dt className="text-sm text-white/70">{t.stats.available}</dt><dd className="font-display text-3xl font-light">{s.available}</dd></div>
-            <div><dt className="text-sm text-white/70">{t.stats.from}</dt><dd className="font-display text-3xl font-light"><Price brl={s.minPrice} lang={l} compact /></dd></div>
-            <div><dt className="text-sm text-white/70">{t.stats.sizes}</dt><dd className="font-display text-3xl font-light">{s.minArea}–{s.maxArea} m²</dd></div>
-            <div><dt className="text-sm text-white/70">{t.stats.beach}</dt><dd className="font-display text-3xl font-light">{inv.empreendimento.frente_praia_m} m</dd></div>
+            <div><dt className="text-sm text-white/70">{t.stats.available}</dt><dd className="font-display text-2xl font-light sm:text-3xl">{s.available}</dd></div>
+            <div><dt className="text-sm text-white/70">{t.stats.from}</dt><dd className="font-display text-2xl font-light sm:text-3xl"><Price brl={s.minPrice} lang={l} compact /></dd></div>
+            <div><dt className="text-sm text-white/70">{t.stats.sizes}</dt><dd className="font-display text-2xl font-light sm:text-3xl">{s.minArea}–{s.maxArea} m²</dd></div>
+            <div><dt className="text-sm text-white/70">{t.stats.beach}</dt><dd className="font-display text-2xl font-light sm:text-3xl">{inv.empreendimento.frente_praia_m} m</dd></div>
           </dl>
         </div>
       </section>

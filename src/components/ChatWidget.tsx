@@ -27,6 +27,11 @@ export function ChatWidget({ lang, t, whatsapp }: { lang: Locale; t: Dict["chat"
     }
   }, []);
   useEffect(() => {
+    const show = () => setOpen(true);
+    window.addEventListener("vm-chat-open", show);
+    return () => window.removeEventListener("vm-chat-open", show);
+  }, []);
+  useEffect(() => {
     endRef.current?.scrollIntoView({ block: "end" });
     try { sessionStorage.setItem("vm-chat", JSON.stringify(msgs)); } catch {}
   }, [msgs]);
@@ -68,13 +73,13 @@ export function ChatWidget({ lang, t, whatsapp }: { lang: Locale; t: Dict["chat"
   return (
     <>
       {!open && (
-        <button onClick={() => setOpen(true)} className="fixed bottom-4 right-4 z-50 flex h-14 items-center gap-2 rounded-full bg-sea px-5 text-white shadow-lg">
+        <button onClick={() => setOpen(true)} className="fixed bottom-4 right-4 z-50 hidden h-14 lg:flex items-center gap-2 rounded-full bg-sea px-5 text-white shadow-lg">
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 5h16v11H8l-4 4z" /></svg>
           <span className="text-sm font-medium">{t.open}</span>
         </button>
       )}
       {open && (
-        <div role="dialog" aria-label={t.title} className="fixed inset-x-2 bottom-2 z-50 flex max-h-[80svh] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-ink/10 sm:inset-x-auto sm:right-4 sm:w-[380px]">
+        <div role="dialog" aria-label={t.title} className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-white pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] lg:inset-auto lg:bottom-4 lg:right-4 lg:max-h-[80svh] lg:w-[380px] lg:rounded-2xl lg:pt-0 lg:pb-0 lg:shadow-2xl lg:ring-1 lg:ring-ink/10">
           <div className="flex items-center justify-between bg-sea px-4 py-3 text-white">
             <p className="font-medium">{t.title}</p>
             <button onClick={() => setOpen(false)} aria-label="Close" className="h-9 w-9 text-xl">×</button>

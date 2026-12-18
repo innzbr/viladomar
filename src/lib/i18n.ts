@@ -1,3 +1,4 @@
+import { copy } from "./copy";
 export const locales = ["pt", "en", "es", "de", "fr", "it"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
@@ -1179,4 +1180,19 @@ const it: Dict = {
 };
 
 const dictionaries: Record<Locale, Dict> = { pt, en, es, de, fr, it };
-export const getDict = (l: Locale): Dict => dictionaries[l];
+/** Base dictionary with the institutional copy layered on top. */
+export const getDict = (l: Locale): Dict => {
+  const d = dictionaries[l];
+  const c = copy[l];
+  return {
+    ...d,
+    meta: { ...d.meta, ...c.meta },
+    hero: { ...d.hero, ...c.hero },
+    explorer: { ...d.explorer, ...c.explorer },
+    project: { ...d.project, ...c.project },
+    location: { ...d.location, ...c.location },
+    residency: { ...d.residency, ...c.residency },
+    contact: { ...d.contact, ...c.contact },
+    chat: { ...d.chat, ...c.chat },
+  };
+};

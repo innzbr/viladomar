@@ -20,10 +20,10 @@ export function Header({ lang, t }: { lang: Locale; t: Dict }) {
     [`/${lang}/residencia`, t.nav.residency],
   ];
   const switchLang = (l: string) => router.push(path.replace(/^\/[a-z]{2}/, `/${l}`));
-  const sel = "h-10 rounded-full border border-white/30 bg-transparent px-3 text-sm text-white [&>option]:text-ink";
+  const sel = "h-9 rounded-full border border-white/30 bg-transparent px-3 text-sm text-white [&>option]:text-ink";
   return (
-    <header className="fixed inset-x-0 top-0 z-40 bg-sea-deep/85 text-white backdrop-blur">
-      <div className="container-x flex h-16 items-center gap-4">
+    <header className="fixed inset-x-0 top-0 z-40 bg-sea-deep/85 pt-[env(safe-area-inset-top)] text-white backdrop-blur">
+      <div className="container-x flex h-14 items-center gap-4 lg:h-16">
         <Link href={home} className="font-display text-xl font-light tracking-wide" aria-label="CSQ Vila do Mar">
           Vila do Mar
         </Link>
@@ -44,7 +44,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dict }) {
           <Link href={`${home}#contato`} className="hidden h-10 items-center rounded-full bg-gold px-4 text-sm font-medium text-ink sm:inline-flex">
             {t.nav.contact}
           </Link>
-          <button className="h-10 w-10 lg:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <button className="hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
             <svg viewBox="0 0 24 24" className="mx-auto h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           </button>
         </div>
