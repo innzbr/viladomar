@@ -4,7 +4,10 @@ import { conciergeSystem } from "@/lib/concierge";
 import { notifyTeam, hasContact } from "@/lib/notify";
 import { db, schema } from "@/db";
 
-const client = new Anthropic(); // reads ANTHROPIC_API_KEY
+// Accepts the standard name and the name used in the Vercel project.
+const apiKey =
+  process.env.ANTHROPIC_API_KEY ?? process.env.api_anthropics_key ?? process.env.API_ANTHROPICS_KEY ?? process.env.Api_anthropics_key;
+const client = new Anthropic({ apiKey });
 const MAX_TURNS = 30;
 const seen = new Set<string>(); // conversations already announced (per server instance)
 const hits = new Map<string, number[]>();
