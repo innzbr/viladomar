@@ -50,19 +50,25 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <main>
       <JsonLd data={ld} />
-      {/* Hero */}
-      <section className="relative flex min-h-[92svh] items-end overflow-hidden bg-sea-deep text-white">
+      {/* Hero: the photo does the talking; one line and one action */}
+      <section className="relative flex min-h-[88svh] items-end overflow-hidden bg-sea-deep text-white">
         <Image src={hero} alt="CSQ Vila do Mar" priority placeholder="blur" fill sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-sea-deep via-sea-deep/40 to-transparent" />
-        <div className="container-x relative pb-14 pt-32">
-          <p className="text-sm text-white/80">{t.hero.kicker}</p>
-          <h1 className="mt-3 max-w-3xl text-4xl sm:text-6xl">{t.hero.title}</h1>
-          <p className="mt-5 max-w-2xl text-lg text-white/85">{t.hero.lead}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="#residencias" className="inline-flex h-12 items-center rounded-full bg-gold px-6 font-medium text-ink">{t.hero.cta}</Link>
-            <Link href="#contato" className="inline-flex h-12 items-center rounded-full px-6 ring-1 ring-white/60">{t.hero.cta2}</Link>
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-sea-deep/80 to-transparent" />
+        <div className="container-x relative flex flex-wrap items-end justify-between gap-6 pb-10 pt-32">
+          <h1 className="max-w-2xl text-4xl drop-shadow-sm sm:text-6xl">{t.hero.title}</h1>
+          <Link href="#residencias" className="inline-flex h-12 items-center rounded-full bg-gold px-6 font-medium text-ink">{t.hero.cta}</Link>
+        </div>
+      </section>
+
+      {/* Key facts */}
+      <section className="bg-sea-deep text-white">
+        <div className="container-x grid gap-10 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-end">
+          <div>
+            <p className="text-sm text-white/70">{t.hero.kicker}</p>
+            <p className="mt-3 max-w-xl text-lg text-white/85">{t.hero.lead}</p>
+            <Link href="#contato" className="mt-6 inline-flex h-12 items-center rounded-full px-6 ring-1 ring-white/60">{t.hero.cta2}</Link>
           </div>
-          <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-white/20 pt-6 sm:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-6 sm:grid-cols-4">
             <div><dt className="text-sm text-white/70">{t.stats.available}</dt><dd className="font-display text-2xl font-light sm:text-3xl">{s.available}</dd></div>
             <div><dt className="text-sm text-white/70">{t.stats.from}</dt><dd className="font-display text-2xl font-light sm:text-3xl"><Price brl={s.minPrice} lang={l} compact /></dd></div>
             <div><dt className="text-sm text-white/70">{t.stats.sizes}</dt><dd className="font-display text-2xl font-light sm:text-3xl">{s.minArea}–{s.maxArea} m²</dd></div>
