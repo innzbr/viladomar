@@ -13,8 +13,8 @@ type Props = {
   labels: { available: string; sold: string; sea: string };
 };
 
-const GOLD = "#c9a24a";
-const SEA = "#0c5552";
+const GOLD = "#d4a548";
+const SEA = "#1a9e9a";
 const SOLD = "#e8ebe9";
 const DIM = "#b9b49a";
 
@@ -59,13 +59,13 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
   const sandW = 40;
   return (
     <Canvas camera={{ position: [150, 120, 145], fov: 35, near: 1, far: 1200 }} dpr={[1, 2]} frameloop="demand" shadows={false} onPointerMissed={() => (document.body.style.cursor = "default")}>
-      <color attach="background" args={["#eef3f2"]} />
+      <color attach="background" args={["#f3eee4"]} />
       <hemisphereLight args={["#ffffff", "#c9c2a8", 0.9]} />
       <directionalLight position={[60, 120, 40]} intensity={1.6} />
       {/* ground, sand and sea */}
       <mesh rotation-x={-Math.PI / 2} position={[0, 0, 0]}>
         <planeGeometry args={[260, 260]} />
-        <meshStandardMaterial color="#dfe3da" />
+        <meshStandardMaterial color="#e9e2d3" />
       </mesh>
       <mesh rotation-x={-Math.PI / 2} position={[wx(BEACH_X) + sandW / 2, 0.02, 0]}>
         <planeGeometry args={[sandW, 260]} />
@@ -73,7 +73,7 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
       </mesh>
       <mesh rotation-x={-Math.PI / 2} position={[wx(BEACH_X) + sandW + 60, 0.03, 0]}>
         <planeGeometry args={[120, 260]} />
-        <meshStandardMaterial color="#3d9b98" roughness={0.3} />
+        <meshStandardMaterial color="#1f7fae" roughness={0.25} />
       </mesh>
       <Html position={[wx(BEACH_X) + sandW + 30, 0.5, 0]} center style={{ pointerEvents: "none" }}>
         <span className="text-sm tracking-wide text-white/90">{labels.sea}</span>

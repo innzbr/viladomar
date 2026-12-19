@@ -64,7 +64,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       {/* Hero: photo, one line, one action */}
       <section className="relative flex min-h-[88svh] items-end overflow-hidden bg-ink text-white">
         <Image src={hero} alt="CSQ Vila do Mar" priority placeholder="blur" fill sizes="100vw" className="object-cover" />
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink/90 via-ink/35 to-transparent" />
         <div className="container-x relative pb-12 pt-32">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-ink/40 py-1.5 pl-1.5 pr-4 text-sm backdrop-blur">
             <span className="grid h-6 w-6 place-items-center rounded-full bg-gold text-ink">{check}</span>
@@ -78,17 +78,17 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       {/* Key facts */}
-      <section className="bg-ink text-white">
+      <section className="band-ocean text-white">
         <div className="container-x grid gap-10 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-center">
           <div>
             <p className="eyebrow">{t.hero.kicker}</p>
             <p className="mt-4 max-w-xl text-lg text-white/75">{t.hero.lead}</p>
             <Link href="#contato" className="btn btn-line mt-6 text-white">{t.hero.cta2}</Link>
           </div>
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-white/10 sm:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-white/15 sm:grid-cols-4">
             {stats.map(([k, v]) => (
-              <div key={k} className="bg-ink p-5 lg:p-6">
-                <dd className="font-display text-3xl font-medium tracking-tight sm:text-4xl">{v}</dd>
+              <div key={k} className="bg-ink/55 p-5 backdrop-blur lg:p-6">
+                <dd className="font-display text-2xl font-medium tracking-tight text-gold-grad sm:text-4xl">{v}</dd>
                 <dt className="mt-2 text-sm text-white/60">{k}</dt>
               </div>
             ))}
@@ -174,22 +174,22 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       {/* Residency */}
-      <section className="bg-ink py-20 text-white lg:py-28">
+      <section className="band-ocean py-20 text-white lg:py-28">
         <div className="container-x">
           <p className="eyebrow">{t.nav.residency}</p>
           <h2 className="mt-3 max-w-3xl text-4xl sm:text-6xl">{t.residency.title}</h2>
           <p className="mt-5 max-w-3xl text-lg text-white/70">{t.residency.lead}</p>
-          <dl className="mt-12 grid gap-px overflow-hidden rounded-3xl bg-white/10 sm:grid-cols-3">
+          <dl className="mt-12 grid gap-px overflow-hidden rounded-3xl bg-white/15 sm:grid-cols-3">
             {t.residency.facts.map(([k, v]) => (
-              <div key={k} className="bg-ink p-6 lg:p-8">
-                <dt className="font-display text-4xl font-medium tracking-tight text-gold sm:text-5xl">{k}</dt>
+              <div key={k} className="bg-ink/55 p-6 backdrop-blur lg:p-8">
+                <dt className="font-display text-4xl font-medium tracking-tight text-gold-grad sm:text-5xl">{k}</dt>
                 <dd className="mt-2 text-white/70">{v}</dd>
               </div>
             ))}
           </dl>
           <ol className="mt-4 grid gap-4 md:grid-cols-4">
             {t.residency.steps.map(([k, v], i) => (
-              <li key={k} className="rounded-3xl border border-white/10 bg-graphite/60 p-6">
+              <li key={k} className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
                 <span className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-sm font-medium text-gold">{String(i + 1).padStart(2, "0")}</span>
                 <p className="mt-5 text-lg font-medium tracking-tight">{k}</p>
                 <p className="mt-2 text-sm text-white/65">{v}</p>
@@ -232,7 +232,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <h2 className="mt-3 text-4xl sm:text-6xl">{t.contact.title}</h2>
             <p className="mt-5 text-lg text-muted">{t.contact.lead}</p>
             <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm ring-1 ring-line">
-              <span className="h-2 w-2 rounded-full bg-gold" />{num(s.available, l)} {t.stats.available}
+              <span className="h-2 w-2 rounded-full bg-lagoon" />{num(s.available, l)} {t.stats.available}
             </p>
           </div>
           <div className="card p-6 sm:p-8">

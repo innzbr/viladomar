@@ -6,7 +6,7 @@ import { dateStr } from "@/lib/format";
 
 export function Footer({ lang, t, inv }: { lang: Locale; t: Dict; inv: Inventory }) {
   return (
-    <footer className="bg-sea-deep text-white/80">
+    <footer className="band-ocean text-white/80">
       <div className="container-x grid gap-8 py-12 md:grid-cols-[2fr_1fr_1fr]">
         <div>
           <p className="font-display text-2xl font-medium tracking-tight text-white">CSQ Vila do Mar</p>

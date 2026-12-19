@@ -22,7 +22,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dict }) {
   const switchLang = (l: string) => router.push(path.replace(/^\/[a-z]{2}/, `/${l}`));
   const sel = "h-9 rounded-full border border-white/30 bg-transparent px-3 text-sm text-white [&>option]:text-ink";
   return (
-    <header className="fixed inset-x-0 top-0 z-40 bg-ink/90 pt-[env(safe-area-inset-top)] text-white backdrop-blur">
+    <header className="fixed inset-x-0 top-0 z-40 bg-ink/85 pt-[env(safe-area-inset-top)] text-white backdrop-blur">
       <div className="container-x flex h-14 items-center gap-4 lg:h-16">
         <Link href={home} className="font-display text-xl font-medium tracking-tight" aria-label="CSQ Vila do Mar">
           Vila do Mar

@@ -87,7 +87,7 @@ export default async function UnitPage({ params }: PageProps<"/[lang]/unidades/[
             )}
           </div>
           <aside className="card h-fit p-6 lg:sticky lg:top-24 lg:p-8">
-            <p className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${av ? "bg-gold text-ink" : "bg-ink/10"}`}>{av ? t.unit.available : t.unit.sold}</p>
+            <p className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${av ? "bg-lagoon-soft text-lagoon" : "bg-ink/10"}`}>{av ? t.unit.available : t.unit.sold}</p>
             {av && (
               <>
                 <Price brl={u.preco!} lang={l} className="mt-3 block font-display text-4xl font-medium tracking-tight" />

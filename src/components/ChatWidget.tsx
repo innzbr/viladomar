@@ -100,7 +100,7 @@ export function ChatWidget({ lang, t, whatsapp }: { lang: Locale; t: Dict["chat"
           </div>
           <form onSubmit={send} className="flex gap-2 border-t border-ink/10 p-3">
             <input id="chat-input" value={input} onChange={(e) => setInput(e.target.value)} placeholder={t.placeholder} aria-label={t.placeholder} maxLength={1500} className="h-11 flex-1 rounded-full bg-mist px-4 text-base outline-none focus:ring-2 focus:ring-sea" />
-            <button disabled={busy} className="h-11 rounded-full bg-gold px-4 text-sm font-medium text-ink disabled:opacity-50">{t.send}</button>
+            <button disabled={busy} className="btn-gold h-11 rounded-full px-4 text-sm font-medium text-ink disabled:opacity-50">{t.send}</button>
           </form>
           <p className="px-4 pb-3 text-[11px] text-ink/50">{t.ai}</p>
         </div>

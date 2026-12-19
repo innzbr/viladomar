@@ -84,7 +84,7 @@ export function Explorer({ inv, lang, t }: { inv: Inventory; lang: Locale; t: Di
           <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-3 rounded-full bg-white/85 px-3 py-1.5 text-xs backdrop-blur">
             <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded-sm bg-gold" />{e.legendAvailable}</span>
             <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded-sm bg-[#e8ebe9] ring-1 ring-ink/20" />{e.legendSold}</span>
-            <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded-sm bg-sea" />{e.legendSelected}</span>
+            <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded-sm bg-lagoon" />{e.legendSelected}</span>
           </div>
           <p className="pointer-events-none absolute bottom-3 left-3 right-3 text-xs text-muted">{e.modelHint}</p>
         </div>
@@ -118,7 +118,7 @@ export function Explorer({ inv, lang, t }: { inv: Inventory; lang: Locale; t: Di
                     setSelected(u.id);
                     document.getElementById("maquete")?.scrollIntoView({ behavior: "smooth", block: "start" });
                   }}
-                  className={`grid cursor-pointer grid-cols-[minmax(0,1fr)_auto] gap-x-4 px-5 py-4 transition hover:bg-cloud md:table-row md:p-0 ${selected === u.id ? "bg-gold-soft/60" : ""}`}
+                  className={`grid cursor-pointer grid-cols-[minmax(0,1fr)_auto] gap-x-4 px-5 py-4 transition hover:bg-cloud md:table-row md:p-0 ${selected === u.id ? "bg-lagoon-soft/70" : ""}`}
                 >
                   <td className="md:px-6 md:py-4">
                     <span className="text-lg font-medium tracking-tight">{u.apto}</span>
