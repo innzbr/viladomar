@@ -25,7 +25,7 @@ const DIM = SAND;
 const wx = (x: number) => (x - CENTER.x) * PX;
 const wz = (y: number) => (y - CENTER.y) * PX;
 
-function Box({ u, color, opacity, onSelect, selected, label }: { u: Unit; color: string; opacity: number; onSelect: (id: string) => void; selected: boolean; label: string }) {
+function Box({ u, color, opacity, onSelect, selected, label, ghost }: { u: Unit; color: string; opacity: number; onSelect: (id: string) => void; selected: boolean; label: string; ghost?: boolean }) {
   const [hover, setHover] = useState(false);
   const pos = u.apto.slice(1);
   const fp = FOOTPRINTS[pos];
@@ -39,8 +39,20 @@ function Box({ u, color, opacity, onSelect, selected, label }: { u: Unit; color:
   const clickable = u.status === "disponivel";
   const av = opacity >= 1;
   // the apartment itself sits behind a wraparound balcony, like the renders
-  const iw = w - 1.8, id = d - 1.8;
   const body = selected ? SEA : av ? color : "#f6f3ec";
+  // floors above an available unit turn to clear glass so the gold block reads from any angle
+  if (ghost) {
+    return (
+      <mesh position={[wx((x0 + x1) / 2), y, wz((y0 + y1) / 2)]} raycast={() => null}>
+        <boxGeometry args={[w - 1.8, h, d - 1.8]} />
+        <meshStandardMaterial color="#dcebf1" transparent opacity={0.14} depthWrite={false} />
+        <Edges color="#c9d6dc" />
+      </mesh>
+    );
+  }
+  // available units fill the whole footprint, balcony included; the rest sit behind a wraparound balcony
+  const iw = av || selected ? w + 0.9 : w - 1.8, id = av || selected ? d + 0.9 : d - 1.8;
+  const bh = av || selected ? FLOOR_H + 0.05 : h;
   return (
     <group position={[wx((x0 + x1) / 2), y, wz((y0 + y1) / 2)]}>
       <mesh
@@ -49,8 +61,8 @@ function Box({ u, color, opacity, onSelect, selected, label }: { u: Unit; color:
         onPointerOut={() => { setHover(false); document.body.style.cursor = "default"; }}
         onClick={(e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); if (clickable) onSelect(u.id); }}
       >
-        <boxGeometry args={[iw, h, id]} />
-        <meshStandardMaterial color={body} roughness={av ? 0.45 : 0.85} metalness={av ? 0.1 : 0} emissive={av || selected ? body : "#000"} emissiveIntensity={selected ? 0.3 : av ? (hover ? 0.45 : 0.18) : 0} />
+        <boxGeometry args={[iw, bh, id]} />
+        <meshStandardMaterial color={body} roughness={av ? 0.45 : 0.85} metalness={av ? 0.1 : 0} emissive={av || selected ? body : "#000"} emissiveIntensity={selected ? 0.35 : av ? (hover ? 0.55 : 0.3) : 0} />
         {av && <Edges color={selected ? "#0f6f6c" : "#b98a2a"} />}
       </mesh>
       {/* glazing bands on the unavailable units read as windows */}
@@ -61,7 +73,7 @@ function Box({ u, color, opacity, onSelect, selected, label }: { u: Unit; color:
         </mesh>
       )}
       {/* glass balustrade around the balcony */}
-      {[[0, d / 2 - 0.1, w, 0.08], [0, -d / 2 + 0.1, w, 0.08], [w / 2 - 0.1, 0, 0.08, d], [-w / 2 + 0.1, 0, 0.08, d]].map(([gx, gz, gw, gd], i) => (
+      {!(av || selected) && [[0, d / 2 - 0.1, w, 0.08], [0, -d / 2 + 0.1, w, 0.08], [w / 2 - 0.1, 0, 0.08, d], [-w / 2 + 0.1, 0, 0.08, d]].map(([gx, gz, gw, gd], i) => (
         <mesh key={i} position={[gx, -h / 2 + 0.55, gz]}>
           <boxGeometry args={[gw, 1.05, gd]} />
           <meshStandardMaterial color={av || selected ? body : "#cfe6ee"} transparent opacity={av || selected ? 0.55 : 0.35} roughness={0.05} />
@@ -259,7 +271,7 @@ function SiteGround() {
  * Floor slabs with balcony overhang and the wood-clad slab edges seen in the
  * renders, plus planted roof terraces on top of each stack.
  */
-function Slabs({ units }: { units: Unit[] }) {
+function Slabs({ units, xray }: { units: Unit[]; xray: Record<string, number> }) {
   const items = useMemo(() => {
     const top: Record<string, number> = {};
     const out: { pos: string; andar: number; duplex: boolean }[] = [];
@@ -278,6 +290,7 @@ function Slabs({ units }: { units: Unit[] }) {
         const [x0, x1, y0, y1] = FOOTPRINTS[pos];
         const w = (x1 - x0) * PX + 0.7, d = (y1 - y0) * PX + 0.7;
         const y = andar * FLOOR_H + 0.45;
+        if (xray[pos] != null && andar > xray[pos]) return null;
         return (
           <group key={i} position={[wx((x0 + x1) / 2), y, wz((y0 + y1) / 2)]}>
             <mesh castShadow receiveShadow><boxGeometry args={[w, 0.3, d]} /><meshStandardMaterial color="#fbf8f2" roughness={0.7} /></mesh>
@@ -289,6 +302,7 @@ function Slabs({ units }: { units: Unit[] }) {
         const [x0, x1, y0, y1] = FOOTPRINTS[pos];
         const w = (x1 - x0) * PX, d = (y1 - y0) * PX;
         const at: [number, number, number] = [wx((x0 + x1) / 2), n * FLOOR_H + 0.3, wz((y0 + y1) / 2)];
+        if (xray[pos] != null) return null;
         // stacks that stop below the full height carry the solarium of the unit above (Book, 4th/5th floor plans)
         return n < 6 ? <Rooftop key={`r${pos}`} at={at} w={w} d={d} north={at[2] < 0} /> : <Roof key={`r${pos}`} at={at} w={w} d={d} />;
       })}
@@ -362,6 +376,11 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
     for (let z = -195; z <= 195; z += 15) out.push([shore - 8 + ((z / 15) % 2) * 3, z]);
     return out;
   }, [shore]);
+  const xray = useMemo(() => {
+    const m: Record<string, number> = {};
+    for (const u of units) if (u.status === "disponivel") { const p = u.apto.slice(1); m[p] = Math.min(m[p] ?? 99, u.andar); }
+    return m;
+  }, [units]);
   const city = useMemo(() => buildCity(wx(300) - 4, shore - 25 - avW - 2, 57), [shore]);
   return (
     <Canvas style={{ background: "linear-gradient(180deg,#5fa9dc 0%,#a8d4ef 55%,#e3f1f8 100%)" }} camera={{ position: (typeof window !== "undefined" && window.innerWidth < 640 ? [185, 105, 55] : [140, 70, 45]) as [number, number, number], fov: 35, near: 1, far: 5000 }} dpr={[1, 2]} frameloop="demand" shadows onPointerMissed={() => (document.body.style.cursor = "default")}>
@@ -419,7 +438,7 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
       {/* palms along the promenade and in the garden, umbrellas on the sand */}
       {palms.map(([x, z, h, r], i) => <Palm key={`p${i}`} x={x} z={z} h={h} r={r} />)}
       {umbrellas.map(([x, z], i) => <Umbrella key={`u${i}`} x={x} z={z} c={i % 3 ? "#f6f1e7" : "#1a9e9a"} />)}
-      <Slabs units={units} />
+      <Slabs units={units} xray={xray} />
       {/* lobby block under the back wing and lift cores */}
       {lobby.map(([x0, x1, y0, y1], i) => (
         <mesh key={`l${i}`} position={[wx((x0 + x1) / 2), 2, wz((y0 + y1) / 2)]}>
@@ -454,7 +473,8 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
         const match = highlight.has(u.id);
         const color = av ? (match ? GOLD : HONEY) : SOLD;
         const opacity = av ? 1 : 0.5;
-        return <Box key={u.id} u={u} color={color} opacity={opacity} onSelect={onSelect} selected={selected === u.id} label={av ? labels.available : labels.sold} />;
+        const ghost = xray[u.apto.slice(1)] != null && u.andar > xray[u.apto.slice(1)];
+        return <Box key={u.id} u={u} color={color} opacity={opacity} onSelect={onSelect} selected={selected === u.id} label={av ? labels.available : labels.sold} ghost={ghost} />;
       })}
       <OrbitControls makeDefault enableDamping target={[5, 6, 0]} minDistance={40} maxDistance={420} maxPolarAngle={Math.PI / 2.15} />
     </Canvas>
