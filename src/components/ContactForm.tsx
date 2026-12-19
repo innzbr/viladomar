@@ -5,7 +5,7 @@ import { waLink } from "@/lib/site";
 
 export function ContactForm({ lang, t, units, whatsapp, unit }: { lang: Locale; t: Dict["contact"]; units: string[]; whatsapp: string; unit?: string }) {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const field = "h-12 w-full rounded-xl bg-white px-4 text-base ring-1 ring-ink/15 focus:ring-2 focus:ring-sea outline-none";
+  const field = "h-12 w-full rounded-2xl bg-white px-4 text-base ring-1 ring-line focus:ring-2 focus:ring-ink outline-none";
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -21,7 +21,7 @@ export function ContactForm({ lang, t, units, whatsapp, unit }: { lang: Locale; 
     }
   }
 
-  if (state === "sent") return <p className="rounded-2xl bg-white p-6 text-lg ring-1 ring-ink/10">{t.sent}</p>;
+  if (state === "sent") return <p className="text-lg">{t.sent}</p>;
   return (
     <form onSubmit={submit} className="grid gap-3">
       <input id="lead-nome" name="nome" required placeholder={t.name} aria-label={t.name} className={field} autoComplete="name" />
@@ -38,7 +38,7 @@ export function ContactForm({ lang, t, units, whatsapp, unit }: { lang: Locale; 
       </div>
       <textarea id="lead-mensagem" name="mensagem" rows={4} placeholder={t.message} aria-label={t.message} className={`${field} h-auto py-3`} />
       <div className="flex flex-wrap items-center gap-3">
-        <button disabled={state === "sending"} className="h-12 rounded-full bg-sea px-8 font-medium text-white disabled:opacity-60">
+        <button disabled={state === "sending"} className="btn btn-dark px-8 disabled:opacity-60">
           {state === "sending" ? t.sending : t.send}
         </button>
         <a href={waLink(whatsapp, unit ? `Vila do Mar ${unit}` : "Vila do Mar")} className="h-12 content-center rounded-full px-5 ring-1 ring-ink/20">{t.whatsapp}</a>

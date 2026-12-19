@@ -9,7 +9,7 @@ export function Footer({ lang, t, inv }: { lang: Locale; t: Dict; inv: Inventory
     <footer className="bg-sea-deep text-white/80">
       <div className="container-x grid gap-8 py-12 md:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <p className="font-display text-2xl font-light text-white">CSQ Vila do Mar</p>
+          <p className="font-display text-2xl font-medium tracking-tight text-white">CSQ Vila do Mar</p>
           <p className="mt-2 text-sm">{inv.empreendimento.endereco}</p>
           <p className="mt-4 max-w-xl text-xs leading-relaxed text-white/60">{t.footer.legal}</p>
           <p className="mt-2 text-xs text-white/60">{t.unit.fxNote} {dateStr(inv.cambio.data, lang)}.</p>

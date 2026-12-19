@@ -50,7 +50,7 @@ export function BottomNav({ lang }: { lang: Locale }) {
     ["residency", `${home}/residencia`, l.residency],
   ];
   const cls = (k: string) =>
-    `flex flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium ${active === k ? "text-sea" : "text-ink/55"}`;
+    `flex flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium ${active === k ? "text-ink" : "text-ink/55"}`;
   const icon = (k: string) => (
     <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={active === k ? 2 : 1.6} strokeLinejoin="round" strokeLinecap="round" aria-hidden>
       {icons[k]}

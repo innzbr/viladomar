@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Jost, Inter } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../../globals.css";
 import { getDict, hasLocale, locales, localeTags, type Locale } from "@/lib/i18n";
@@ -11,8 +11,7 @@ import { Footer } from "@/components/Footer";
 import { ChatWidget } from "@/components/ChatWidget";
 import { BottomNav } from "@/components/BottomNav";
 
-const jost = Jost({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-jost", display: "swap" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const dm = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-dm", display: "swap" });
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -42,7 +41,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
   const t = getDict(locale);
   const inv = await getInventory();
   return (
-    <html lang={localeTags[locale]} className={`${jost.variable} ${inter.variable}`}>
+    <html lang={localeTags[locale]} className={dm.variable}>
       <body className="pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
         <Providers cambio={inv.cambio}>
           <Header lang={locale} t={t} />

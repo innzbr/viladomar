@@ -10,7 +10,7 @@ import { num } from "@/lib/format";
 
 const Model3D = dynamic(() => import("./Model3D"), {
   ssr: false,
-  loading: () => <div className="grid h-full place-items-center text-sm text-ink/60">3D…</div>,
+  loading: () => <div className="grid h-full place-items-center text-sm text-muted">3D…</div>,
 });
 
 type Cat = "all" | "Apartamento" | "Garden" | "Cobertura";
@@ -43,7 +43,7 @@ export function Explorer({ inv, lang, t }: { inv: Inventory; lang: Locale; t: Di
   const sel = inv.unidades.find((u) => u.id === selected) ?? null;
 
   const chip = (on: boolean) =>
-    `h-11 rounded-full px-4 text-sm transition ${on ? "bg-sea text-white" : "bg-white text-ink ring-1 ring-ink/15 hover:ring-ink/40"}`;
+    `h-11 rounded-full px-5 text-sm font-medium transition ${on ? "bg-ink text-white" : "bg-white text-ink ring-1 ring-line hover:ring-ink/30"}`;
   const counts = (c: Cat) => available.filter((u) => c === "all" || u.categoria === c).length;
 
   return (
@@ -58,13 +58,13 @@ export function Explorer({ inv, lang, t }: { inv: Inventory; lang: Locale; t: Di
           ] as [Cat, string][]
         ).map(([k, l]) => (
           <button key={k} className={chip(cat === k)} aria-pressed={cat === k} onClick={() => setCat(k)}>
-            {l} <span className="opacity-60">{counts(k)}</span>
+            {l} <span className="ml-1 opacity-50">{counts(k)}</span>
           </button>
         ))}
         <button className={chip(front)} aria-pressed={front} onClick={() => setFront(!front)}>{e.oceanfront}</button>
         <label className="ml-auto flex items-center gap-2 text-sm">
-          <span className="text-ink/60">{e.sort}</span>
-          <select id="sort" className="h-11 rounded-full bg-white px-3 text-base ring-1 ring-ink/15" value={sort} onChange={(ev) => setSort(ev.target.value as Sort)}>
+          <span className="text-muted">{e.sort}</span>
+          <select id="sort" className="h-11 rounded-full bg-white px-4 text-base ring-1 ring-line" value={sort} onChange={(ev) => setSort(ev.target.value as Sort)}>
             <option value="priceAsc">{e.priceAsc}</option>
             <option value="priceDesc">{e.priceDesc}</option>
             <option value="areaDesc">{e.areaDesc}</option>
@@ -73,7 +73,7 @@ export function Explorer({ inv, lang, t }: { inv: Inventory; lang: Locale; t: Di
       </div>
 
       <div id="maquete" className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="relative h-[440px] overflow-hidden rounded-2xl bg-mist ring-1 ring-ink/10 sm:h-[560px]">
+        <div className="card relative h-[440px] overflow-hidden !bg-mist sm:h-[560px]">
           <Model3D
             units={inv.unidades}
             highlight={highlight}
@@ -86,41 +86,68 @@ export function Explorer({ inv, lang, t }: { inv: Inventory; lang: Locale; t: Di
             <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded-sm bg-[#e8ebe9] ring-1 ring-ink/20" />{e.legendSold}</span>
             <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded-sm bg-sea" />{e.legendSelected}</span>
           </div>
-          <p className="pointer-events-none absolute bottom-3 left-3 right-3 text-xs text-ink/60">{e.modelHint}</p>
+          <p className="pointer-events-none absolute bottom-3 left-3 right-3 text-xs text-muted">{e.modelHint}</p>
         </div>
-        <aside className="rounded-2xl bg-white p-5 ring-1 ring-ink/10" aria-live="polite">
+        <aside className="card p-6" aria-live="polite">
           {sel ? <UnitPanel u={sel} inv={inv} lang={lang} t={t} /> : <p className="text-sm text-ink/70">{e.modelHint}</p>}
         </aside>
       </div>
 
-      <h3 className="mt-12 text-2xl">{e.list} · {list.length}</h3>
+      <h3 className="mt-14 text-2xl sm:text-3xl">{e.list} <span className="text-muted">· {list.length}</span></h3>
       {list.length === 0 ? (
         <p className="mt-4 text-ink/70">{e.none}</p>
       ) : (
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((u) => (
-            <li key={u.id}>
-              <button
-                onClick={() => {
-                  setSelected(u.id);
-                  document.getElementById("maquete")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                }}
-                className={`w-full rounded-xl bg-white p-4 text-left ring-1 transition hover:ring-sea ${selected === u.id ? "ring-2 ring-sea" : "ring-ink/10"}`}
-              >
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-display text-2xl font-light">{u.apto}</span>
-                  <Price brl={u.preco!} lang={lang} className="font-medium" />
-                </div>
-                <p className="mt-1 text-sm text-ink/70">
-                  {t.categories[u.categoria]} · {t.positions[u.posicao] ?? u.posicao}
-                </p>
-                <p className="mt-1 text-sm text-ink/70">
-                  {num(u.area ?? 0, lang, 2)} m² · {u.andar === 0 ? t.unit.ground : `${t.unit.floor} ${u.andar}`}
-                </p>
-              </button>
-            </li>
-          ))}
-        </ul>
+        <div className="card mt-5 overflow-hidden">
+          <table className="w-full text-left text-sm">
+            <thead className="hidden bg-mist text-xs font-medium uppercase tracking-wider text-muted md:table-header-group">
+              <tr>
+                <th className="px-6 py-4 font-medium">{t.unit.unit}</th>
+                <th className="px-4 py-4 font-medium">{t.unit.position}</th>
+                <th className="px-4 py-4 font-medium">{t.unit.floor}</th>
+                <th className="px-4 py-4 text-right font-medium">{t.unit.area}</th>
+                <th className="px-4 py-4 text-right font-medium">{t.unit.price}</th>
+                <th className="hidden px-4 py-4 text-right font-medium lg:table-cell">{t.unit.price} {t.unit.perSqm}</th>
+                <th className="px-6 py-4" />
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {list.map((u) => (
+                <tr
+                  key={u.id}
+                  onClick={() => {
+                    setSelected(u.id);
+                    document.getElementById("maquete")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }}
+                  className={`grid cursor-pointer grid-cols-[minmax(0,1fr)_auto] gap-x-4 px-5 py-4 transition hover:bg-cloud md:table-row md:p-0 ${selected === u.id ? "bg-gold-soft/60" : ""}`}
+                >
+                  <td className="md:px-6 md:py-4">
+                    <span className="text-lg font-medium tracking-tight">{u.apto}</span>
+                    <span className="ml-2 rounded-full bg-mist px-2.5 py-1 text-xs text-muted">{t.categories[u.categoria]}</span>
+                  </td>
+                  <td className="col-start-1 row-start-2 text-muted md:px-4 md:py-4 md:text-ink">
+                    {t.positions[u.posicao] ?? u.posicao}
+                    {u.frente_mar && <span className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-gold align-middle" aria-hidden />}
+                  </td>
+                  <td className="hidden md:table-cell md:px-4 md:py-4">{u.andar === 0 ? t.unit.ground : u.andar}</td>
+                  <td className="col-start-1 row-start-3 text-muted md:px-4 md:py-4 md:text-right md:text-ink">
+                    {num(u.area ?? 0, lang, 2)} m²<span className="md:hidden"> · {u.andar === 0 ? t.unit.ground : `${t.unit.floor} ${u.andar}`}</span>
+                  </td>
+                  <td className="col-start-2 row-start-1 text-right md:px-4 md:py-4">
+                    <Price brl={u.preco!} lang={lang} className="font-medium" />
+                  </td>
+                  <td className="hidden text-right text-muted lg:table-cell lg:px-4 lg:py-4">
+                    {u.area ? <Price brl={u.preco! / u.area} lang={lang} /> : "–"}
+                  </td>
+                  <td className="col-start-2 row-span-2 row-start-2 self-end text-right md:px-6 md:py-4">
+                    <Link href={`/${lang}/unidades/${u.apto}`} onClick={(ev) => ev.stopPropagation()} className="inline-grid h-9 w-9 place-items-center rounded-full bg-ink text-white" aria-label={`${t.unit.view} ${u.apto}`}>
+                      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M7 17L17 7M9 7h8v8" /></svg>
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );
@@ -130,29 +157,29 @@ function UnitPanel({ u, inv, lang, t }: { u: Unit; inv: Inventory; lang: Locale;
   const type = inv.tipos[String(u.tipo)];
   return (
     <div>
-      <p className="text-xs uppercase text-ink/50">{t.categories[u.categoria]}</p>
-      <p className="font-display text-4xl font-light">{u.apto}</p>
-      {u.preco && <Price brl={u.preco} lang={lang} className="mt-1 block text-xl font-medium text-sea" />}
-      <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-        <dt className="text-ink/60">{t.unit.area}</dt>
+      <p className="eyebrow">{t.categories[u.categoria]}</p>
+      <p className="mt-1 font-display text-5xl font-medium tracking-tight">{u.apto}</p>
+      {u.preco && <Price brl={u.preco} lang={lang} className="mt-2 block text-2xl font-medium tracking-tight" />}
+      <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-line pt-5 text-sm">
+        <dt className="text-muted">{t.unit.area}</dt>
         <dd>{num(u.area ?? 0, lang, 2)} m²</dd>
-        <dt className="text-ink/60">{t.unit.position}</dt>
+        <dt className="text-muted">{t.unit.position}</dt>
         <dd>{t.positions[u.posicao] ?? u.posicao}</dd>
-        <dt className="text-ink/60">{t.unit.floor}</dt>
+        <dt className="text-muted">{t.unit.floor}</dt>
         <dd>{u.andar === 0 ? t.unit.ground : u.andar}</dd>
         {type?.suites && (
           <>
-            <dt className="text-ink/60">{t.unit.suites}</dt>
+            <dt className="text-muted">{t.unit.suites}</dt>
             <dd>{type.suites}</dd>
           </>
         )}
-        <dt className="text-ink/60">{t.unit.parking}</dt>
+        <dt className="text-muted">{t.unit.parking}</dt>
         <dd>{u.vagas}</dd>
       </dl>
       {type?.plano && (
-        <Image src={type.plano} alt={`${t.unit.plan} ${type.nome}`} width={600} height={500} className="mt-4 h-40 w-full rounded-lg object-contain bg-olive-soft" />
+        <Image src={type.plano} alt={`${t.unit.plan} ${type.nome}`} width={600} height={500} className="mt-5 h-56 w-full rounded-2xl bg-mist object-contain p-2" />
       )}
-      <Link href={`/${lang}/unidades/${u.apto}`} className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-full bg-sea text-sm font-medium text-white">
+      <Link href={`/${lang}/unidades/${u.apto}`} className="btn btn-dark mt-5 w-full">
         {t.unit.view}
       </Link>
     </div>

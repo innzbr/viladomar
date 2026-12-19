@@ -47,95 +47,126 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     },
   ];
 
+  const check = (
+    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+  );
+  const stats: [string, React.ReactNode][] = [
+    [t.stats.available, s.available],
+    [t.stats.from, <Price key="p" brl={s.minPrice} lang={l} compact />],
+    [t.stats.sizes, `${s.minArea}–${s.maxArea} m²`],
+    [t.stats.beach, `${inv.empreendimento.frente_praia_m} m`],
+  ];
+
   return (
     <main>
       <JsonLd data={ld} />
-      {/* Hero: the photo does the talking; one line and one action */}
-      <section className="relative flex min-h-[88svh] items-end overflow-hidden bg-sea-deep text-white">
+
+      {/* Hero: photo, one line, one action */}
+      <section className="relative flex min-h-[88svh] items-end overflow-hidden bg-ink text-white">
         <Image src={hero} alt="CSQ Vila do Mar" priority placeholder="blur" fill sizes="100vw" className="object-cover" />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-sea-deep/80 to-transparent" />
-        <div className="container-x relative flex flex-wrap items-end justify-between gap-6 pb-10 pt-32">
-          <h1 className="max-w-2xl text-4xl drop-shadow-sm sm:text-6xl">{t.hero.title}</h1>
-          <Link href="#residencias" className="inline-flex h-12 items-center rounded-full bg-gold px-6 font-medium text-ink">{t.hero.cta}</Link>
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent" />
+        <div className="container-x relative pb-12 pt-32">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-ink/40 py-1.5 pl-1.5 pr-4 text-sm backdrop-blur">
+            <span className="grid h-6 w-6 place-items-center rounded-full bg-gold text-ink">{check}</span>
+            {t.residency.title}
+          </span>
+          <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
+            <h1 className="max-w-3xl text-[42px] sm:text-7xl">{t.hero.title}</h1>
+            <Link href="#residencias" className="btn btn-gold">{t.hero.cta}</Link>
+          </div>
         </div>
       </section>
 
       {/* Key facts */}
-      <section className="bg-sea-deep text-white">
-        <div className="container-x grid gap-10 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-end">
+      <section className="bg-ink text-white">
+        <div className="container-x grid gap-10 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-center">
           <div>
-            <p className="text-sm text-white/70">{t.hero.kicker}</p>
-            <p className="mt-3 max-w-xl text-lg text-white/85">{t.hero.lead}</p>
-            <Link href="#contato" className="mt-6 inline-flex h-12 items-center rounded-full px-6 ring-1 ring-white/60">{t.hero.cta2}</Link>
+            <p className="eyebrow">{t.hero.kicker}</p>
+            <p className="mt-4 max-w-xl text-lg text-white/75">{t.hero.lead}</p>
+            <Link href="#contato" className="btn btn-line mt-6 text-white">{t.hero.cta2}</Link>
           </div>
-          <dl className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-            <div><dt className="text-sm text-white/70">{t.stats.available}</dt><dd className="font-display text-2xl font-light sm:text-3xl">{s.available}</dd></div>
-            <div><dt className="text-sm text-white/70">{t.stats.from}</dt><dd className="font-display text-2xl font-light sm:text-3xl"><Price brl={s.minPrice} lang={l} compact /></dd></div>
-            <div><dt className="text-sm text-white/70">{t.stats.sizes}</dt><dd className="font-display text-2xl font-light sm:text-3xl">{s.minArea}–{s.maxArea} m²</dd></div>
-            <div><dt className="text-sm text-white/70">{t.stats.beach}</dt><dd className="font-display text-2xl font-light sm:text-3xl">{inv.empreendimento.frente_praia_m} m</dd></div>
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-white/10 sm:grid-cols-4">
+            {stats.map(([k, v]) => (
+              <div key={k} className="bg-ink p-5 lg:p-6">
+                <dd className="font-display text-3xl font-medium tracking-tight sm:text-4xl">{v}</dd>
+                <dt className="mt-2 text-sm text-white/60">{k}</dt>
+              </div>
+            ))}
           </dl>
         </div>
       </section>
 
       {/* Inventory + 3D */}
-      <section id="residencias" className="bg-mist py-20">
+      <section id="residencias" className="bg-cloud py-20 lg:py-28">
         <div className="container-x">
-          <h2 className="text-4xl sm:text-5xl">{t.explorer.title}</h2>
-          <p className="mt-3 max-w-2xl text-ink/70">{t.explorer.lead}</p>
-          <div className="mt-8">
+          <p className="eyebrow">{t.nav.residences}</p>
+          <h2 className="mt-3 text-4xl sm:text-6xl">{t.explorer.title}</h2>
+          <p className="mt-4 max-w-2xl text-lg text-muted">{t.explorer.lead}</p>
+          <div className="mt-10">
             <Explorer inv={inv} lang={l} t={t} />
           </div>
         </div>
       </section>
 
       {/* Project */}
-      <section id="projeto" className="py-20">
-        <div className="container-x grid gap-10 lg:grid-cols-2">
-          <div>
-            <h2 className="text-4xl sm:text-5xl">{t.project.title}</h2>
-            <p className="mt-5 text-lg text-ink/75">{t.project.lead}</p>
-            <dl className="mt-8 grid grid-cols-2 gap-4 text-sm">
+      <section id="projeto" className="py-20 lg:py-28">
+        <div className="container-x">
+          <p className="eyebrow">{t.nav.project}</p>
+          <div className="mt-3 grid gap-10 lg:grid-cols-2 lg:items-end">
+            <h2 className="text-4xl sm:text-6xl">{t.project.title}</h2>
+            <p className="text-lg text-muted">{t.project.lead}</p>
+          </div>
+          <div className="card mt-10 grid overflow-hidden lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+            <dl className="grid auto-rows-fr grid-cols-2 gap-px bg-line">
               {t.project.credits.map(([k, v]) => (
-                <div key={k}><dt className="text-ink/55">{k}</dt><dd className="font-medium">{v}</dd></div>
+                <div key={k} className="flex flex-col justify-center bg-white p-6 lg:p-8">
+                  <dt className="text-sm text-muted">{k}</dt>
+                  <dd className="mt-1 text-lg font-medium tracking-tight">{v}</dd>
+                </div>
               ))}
             </dl>
+            <Image src={aereo} alt={t.project.title} placeholder="blur" sizes="(min-width:1024px) 680px, 100vw" className="h-full max-h-[460px] w-full object-cover" />
           </div>
-          <Image src={aereo} alt={t.project.title} placeholder="blur" sizes="(min-width:1024px) 600px, 100vw" className="h-full max-h-[520px] w-full rounded-2xl object-cover" />
+          <div className="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2">
+            {[deck, raia, lazer, praia].map((img, i) => (
+              <Image key={i} src={img} alt="" placeholder="blur" sizes="(min-width:768px) 40vw, 85vw" className="h-72 w-[85%] flex-none snap-start rounded-3xl object-cover md:w-[40%]" />
+            ))}
+          </div>
         </div>
-        <div className="container-x mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2">
-          {[deck, raia, lazer, praia].map((img, i) => (
-            <Image key={i} src={img} alt="" placeholder="blur" sizes="(min-width:768px) 45vw, 85vw" className="h-72 w-[85%] flex-none snap-start rounded-2xl object-cover md:w-[45%]" />
+      </section>
+
+      {/* Amenities + technology */}
+      <section className="bg-mist py-20 lg:py-28">
+        <div className="container-x grid gap-4 md:grid-cols-2">
+          {([
+            [t.project.amenitiesTitle, t.project.amenities],
+            [t.project.techTitle, t.project.tech],
+          ] as [string, string[]][]).map(([title, items]) => (
+            <div key={title} className="card p-6 sm:p-10">
+              <h2 className="text-3xl sm:text-4xl">{title}</h2>
+              <ul className="mt-8 grid gap-4">
+                {items.map((a) => (
+                  <li key={a} className="flex items-start gap-3"><span className="tick mt-0.5">{check}</span><span>{a}</span></li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
       </section>
 
-      <section className="bg-sea py-20 text-white">
-        <div className="container-x grid gap-12 md:grid-cols-2">
-          <div>
-            <h2 className="text-3xl sm:text-4xl">{t.project.amenitiesTitle}</h2>
-            <ul className="mt-6 grid gap-3">
-              {t.project.amenities.map((a) => <li key={a} className="border-b border-white/15 pb-3">{a}</li>)}
-            </ul>
-          </div>
-          <div>
-            <h2 className="text-3xl sm:text-4xl">{t.project.techTitle}</h2>
-            <ul className="mt-6 grid gap-3">
-              {t.project.tech.map((a) => <li key={a} className="border-b border-white/15 pb-3">{a}</li>)}
-            </ul>
-          </div>
-        </div>
-      </section>
-
       {/* Location */}
-      <section id="localizacao" className="py-20">
-        <div className="container-x grid items-center gap-10 lg:grid-cols-2">
-          <Image src={mapa} alt={t.location.title} placeholder="blur" sizes="(min-width:1024px) 600px, 100vw" className="w-full rounded-2xl" />
+      <section id="localizacao" className="py-20 lg:py-28">
+        <div className="container-x grid items-center gap-12 lg:grid-cols-2">
+          <Image src={mapa} alt={t.location.title} placeholder="blur" sizes="(min-width:1024px) 600px, 100vw" className="w-full rounded-3xl border border-line" />
           <div>
-            <h2 className="text-4xl sm:text-5xl">{t.location.title}</h2>
-            <p className="mt-5 text-lg text-ink/75">{t.location.lead}</p>
-            <dl className="mt-8 grid gap-5">
+            <p className="eyebrow">{t.nav.location}</p>
+            <h2 className="mt-3 text-4xl sm:text-6xl">{t.location.title}</h2>
+            <p className="mt-5 text-lg text-muted">{t.location.lead}</p>
+            <dl className="mt-8 divide-y divide-line border-y border-line">
               {t.location.points.map(([k, v]) => (
-                <div key={k}><dt className="font-medium">{k}</dt><dd className="text-ink/70">{v}</dd></div>
+                <div key={k} className="grid gap-1 py-5 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-6">
+                  <dt className="font-medium">{k}</dt><dd className="text-muted">{v}</dd>
+                </div>
               ))}
             </dl>
           </div>
@@ -143,40 +174,50 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       {/* Residency */}
-      <section className="bg-olive py-20 text-white">
+      <section className="bg-ink py-20 text-white lg:py-28">
         <div className="container-x">
-          <h2 className="max-w-3xl text-4xl sm:text-5xl">{t.residency.title}</h2>
-          <p className="mt-5 max-w-3xl text-lg text-white/90">{t.residency.lead}</p>
-          <dl className="mt-10 grid gap-6 sm:grid-cols-3">
+          <p className="eyebrow">{t.nav.residency}</p>
+          <h2 className="mt-3 max-w-3xl text-4xl sm:text-6xl">{t.residency.title}</h2>
+          <p className="mt-5 max-w-3xl text-lg text-white/70">{t.residency.lead}</p>
+          <dl className="mt-12 grid gap-px overflow-hidden rounded-3xl bg-white/10 sm:grid-cols-3">
             {t.residency.facts.map(([k, v]) => (
-              <div key={k} className="border-t border-white/30 pt-4"><dt className="font-display text-4xl font-light">{k}</dt><dd className="mt-1 text-white/85">{v}</dd></div>
+              <div key={k} className="bg-ink p-6 lg:p-8">
+                <dt className="font-display text-4xl font-medium tracking-tight text-gold sm:text-5xl">{k}</dt>
+                <dd className="mt-2 text-white/70">{v}</dd>
+              </div>
             ))}
           </dl>
-          <ol className="mt-12 grid gap-6 md:grid-cols-4">
+          <ol className="mt-4 grid gap-4 md:grid-cols-4">
             {t.residency.steps.map(([k, v], i) => (
-              <li key={k} className="rounded-2xl bg-white/10 p-5">
-                <span className="font-display text-2xl font-light text-gold">{i + 1}</span>
-                <p className="mt-2 font-medium">{k}</p>
-                <p className="mt-1 text-sm text-white/85">{v}</p>
+              <li key={k} className="rounded-3xl border border-white/10 bg-graphite/60 p-6">
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-sm font-medium text-gold">{String(i + 1).padStart(2, "0")}</span>
+                <p className="mt-5 text-lg font-medium tracking-tight">{k}</p>
+                <p className="mt-2 text-sm text-white/65">{v}</p>
               </li>
             ))}
           </ol>
           <div className="mt-10 flex flex-wrap items-center gap-6">
-            <Link href={`/${l}/residencia`} className="inline-flex h-12 items-center rounded-full bg-white px-6 font-medium text-ink">{t.residency.more}</Link>
-            <p className="text-sm text-white/75">{t.residency.disclaimer}</p>
+            <Link href={`/${l}/residencia`} className="btn btn-light">{t.residency.more}</Link>
+            <p className="text-sm text-white/55">{t.residency.disclaimer}</p>
           </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="py-20">
-        <div className="container-x max-w-3xl">
-          <h2 className="text-4xl">{t.faq.title}</h2>
-          <div className="mt-8 divide-y divide-ink/10">
+      <section className="py-20 lg:py-28">
+        <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+          <div>
+            <p className="eyebrow">FAQ</p>
+            <h2 className="mt-3 text-4xl sm:text-5xl">{t.faq.title}</h2>
+          </div>
+          <div className="grid gap-3">
             {t.faq.items.map(([q, a]) => (
-              <details key={q} className="group py-4">
-                <summary className="cursor-pointer list-none text-lg font-medium">{q}</summary>
-                <p className="mt-2 text-ink/75">{a}</p>
+              <details key={q} className="card group px-6 py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium tracking-tight">
+                  {q}
+                  <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-mist text-xl leading-none transition group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 text-muted">{a}</p>
               </details>
             ))}
           </div>
@@ -184,14 +225,19 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       {/* Contact */}
-      <section id="contato" className="bg-mist py-20">
+      <section id="contato" className="bg-mist py-20 lg:py-28">
         <div className="container-x grid gap-10 lg:grid-cols-2">
           <div>
-            <h2 className="text-4xl sm:text-5xl">{t.contact.title}</h2>
-            <p className="mt-5 text-lg text-ink/75">{t.contact.lead}</p>
-            <p className="mt-6 text-sm text-ink/60">{num(s.available, l)} {t.stats.available}</p>
+            <p className="eyebrow">{t.nav.contact}</p>
+            <h2 className="mt-3 text-4xl sm:text-6xl">{t.contact.title}</h2>
+            <p className="mt-5 text-lg text-muted">{t.contact.lead}</p>
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm ring-1 ring-line">
+              <span className="h-2 w-2 rounded-full bg-gold" />{num(s.available, l)} {t.stats.available}
+            </p>
           </div>
-          <ContactForm lang={l} t={t.contact} units={inv.unidades.filter((u) => u.status === "disponivel").map((u) => u.apto)} whatsapp={inv.contato.whatsapp} />
+          <div className="card p-6 sm:p-8">
+            <ContactForm lang={l} t={t.contact} units={inv.unidades.filter((u) => u.status === "disponivel").map((u) => u.apto)} whatsapp={inv.contato.whatsapp} />
+          </div>
         </div>
       </section>
     </main>
