@@ -1,7 +1,7 @@
 "use client";
 import { Canvas, type ThreeEvent } from "@react-three/fiber";
 import { OrbitControls, Html, Edges } from "@react-three/drei";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { FOOTPRINTS, CORES, PX, FLOOR_H, CENTER, BEACH_X } from "@/lib/layout3d";
 import type { Unit } from "@/lib/types";
 
@@ -15,8 +15,11 @@ type Props = {
 
 const GOLD = "#f2bf52";
 const SEA = "#1a9e9a";
-const SOLD = "#e8ebe9";
-const DIM = "#b9b49a";
+const SOLD = "#ffffff"; // white facade, like the real building
+const SAND = "#f5efe4"; // home
+const WOOD = "#c8a06a"; // slab edge cladding seen in the renders
+const HONEY = "#f8e2ad";
+const DIM = SAND;
 
 /** plan px -> world metres; x east, z south, y up */
 const wx = (x: number) => (x - CENTER.x) * PX;
@@ -44,7 +47,7 @@ function Box({ u, color, opacity, onSelect, selected, label }: { u: Unit; color:
     >
       <boxGeometry args={[w, h, d]} />
       <meshStandardMaterial color={selected ? SEA : color} transparent={opacity < 1} opacity={opacity} roughness={0.55} metalness={0.05} emissive={selected || hover ? color : "#000"} emissiveIntensity={selected ? 0.25 : hover ? 0.35 : 0} />
-      <Edges color={opacity < 1 ? "#c5cbc8" : "#b98a2a"} />
+      <Edges color={opacity < 1 ? "#d9d2c3" : "#b98a2a"} />
       {(hover || selected) && (
         <Html center position={[0, h / 2 + 1.2, 0]} style={{ pointerEvents: "none" }}>
           <div className="whitespace-nowrap rounded-md bg-ink/90 px-2 py-1 text-xs text-white shadow">{u.apto} · {label}</div>
@@ -84,7 +87,8 @@ function rng(seed: number) {
   };
 }
 
-const FACADES = ["#f4f1ea", "#ece6da", "#e2dfd8", "#f7f3ec", "#d9d4ca", "#e9e2d2", "#cfd6db"];
+// neighbours in cool, quiet greys so the project (white, wood and gold) stands out
+const FACADES = ["#e3e6e8", "#d8dde1", "#e9eaea", "#cfd5da", "#dcdfe0", "#c9d0d6"];
 type Bldg = { x: number; z: number; w: number; d: number; h: number; c: string };
 type Tree = { x: number; z: number; s: number };
 
@@ -171,6 +175,104 @@ function Umbrella({ x, z, c }: { x: number; z: number; c: string }) {
   );
 }
 
+/** Plan rectangle (plan px) laid flat on the ground. */
+function Flat({ r, y = 0.02, color, children }: { r: [number, number, number, number]; y?: number; color?: string; children?: ReactNode }) {
+  const [x0, x1, y0, y1] = r;
+  return (
+    <mesh rotation-x={-Math.PI / 2} position={[wx((x0 + x1) / 2), y, wz((y0 + y1) / 2)]} receiveShadow>
+      <planeGeometry args={[(x1 - x0) * PX, (y1 - y0) * PX]} />
+      {children ?? <meshStandardMaterial color={color} roughness={1} />}
+    </mesh>
+  );
+}
+
+/** Raised plan rectangle (plan px). */
+function Block({ r, y0 = 0, h, color, ...m }: { r: [number, number, number, number]; y0?: number; h: number; color: string; roughness?: number }) {
+  const [x0, x1, z0, z1] = r;
+  return (
+    <mesh position={[wx((x0 + x1) / 2), y0 + h / 2, wz((z0 + z1) / 2)]} castShadow receiveShadow>
+      <boxGeometry args={[(x1 - x0) * PX, h, (z1 - z0) * PX]} />
+      <meshStandardMaterial color={color} roughness={m.roughness ?? 0.8} />
+    </mesh>
+  );
+}
+
+/**
+ * Ground floor as drawn in the Book (Pavimento Térreo): stone paving, central
+ * garden with pergola, pool complex next to the beach gate (adult pool,
+ * lap lane, kids pool, wooden deck island, spa) and the mini football pitch.
+ */
+function SiteGround() {
+  const water = <meshPhysicalMaterial color="#35c6c0" roughness={0.08} clearcoat={1} />;
+  return (
+    <group>
+      <Flat r={[262, BEACH_X, 37, 928]} y={0.01} color="#efe8d8" />
+      {/* central garden */}
+      <Flat r={[604, 860, 390, 560]} y={0.03} color="#8fbf7a" />
+      <Flat r={[560, 620, 320, 400]} y={0.03} color="#9cc788" />
+      <Flat r={[560, 620, 530, 610]} y={0.03} color="#9cc788" />
+      {/* pergola (caramanchão) */}
+      {[0, 1, 2, 3, 4].map((i) => <Block key={i} r={[610 + i * 14, 616 + i * 14, 372, 445]} y0={2.6} h={0.25} color={WOOD} />)}
+      {/* pool complex */}
+      <Flat r={[858, 1136, 366, 580]} y={0.035} color="#e7dcc4" />
+      <Flat r={[868, 1128, 372, 572]} y={0.05}>{water}</Flat>
+      <Block r={[868, 1034, 380, 496]} h={0.5} color={WOOD} roughness={0.7} />
+      <Flat r={[1034, 1110, 384, 410]} y={0.06}><meshPhysicalMaterial color="#7fdcd4" roughness={0.1} clearcoat={1} /></Flat>
+      {/* spa pergola */}
+      {[0, 1, 2].map((i) => <Block key={`s${i}`} r={[1078 + i * 16, 1086 + i * 16, 520, 572]} y0={2.6} h={0.25} color={WOOD} />)}
+      {/* mini pitch and playground */}
+      <Flat r={[262, 383, 559, 812]} y={0.03} color="#5fa860" />
+      <Flat r={[262, 383, 470, 559]} y={0.03} color="#9cc788" />
+      {/* beach gate wall */}
+      <Block r={[1140, 1150, 37, 928]} h={1.2} color={SAND} />
+    </group>
+  );
+}
+
+/**
+ * Floor slabs with balcony overhang and the wood-clad slab edges seen in the
+ * renders, plus planted roof terraces on top of each stack.
+ */
+function Slabs({ units }: { units: Unit[] }) {
+  const items = useMemo(() => {
+    const top: Record<string, number> = {};
+    const out: { pos: string; andar: number; duplex: boolean }[] = [];
+    for (const u of units) {
+      const pos = u.apto.slice(1);
+      if (!FOOTPRINTS[pos]) continue;
+      const duplex = u.categoria === "Cobertura" && u.tipo === 6;
+      out.push({ pos, andar: u.andar, duplex });
+      top[pos] = Math.max(top[pos] ?? 0, u.andar + (duplex ? 2 : 1));
+    }
+    return { out, top };
+  }, [units]);
+  return (
+    <group>
+      {items.out.map(({ pos, andar }, i) => {
+        const [x0, x1, y0, y1] = FOOTPRINTS[pos];
+        const w = (x1 - x0) * PX + 0.7, d = (y1 - y0) * PX + 0.7;
+        const y = andar * FLOOR_H + 0.45;
+        return (
+          <group key={i} position={[wx((x0 + x1) / 2), y, wz((y0 + y1) / 2)]}>
+            <mesh castShadow receiveShadow><boxGeometry args={[w, 0.3, d]} /><meshStandardMaterial color="#fbf8f2" roughness={0.7} /></mesh>
+            <mesh position={[0, -0.2, 0]}><boxGeometry args={[w + 0.05, 0.12, d + 0.05]} /><meshStandardMaterial color={WOOD} roughness={0.6} /></mesh>
+          </group>
+        );
+      })}
+      {Object.entries(items.top).map(([pos, n]) => {
+        const [x0, x1, y0, y1] = FOOTPRINTS[pos];
+        const w = (x1 - x0) * PX, d = (y1 - y0) * PX;
+        return (
+          <group key={`r${pos}`} position={[wx((x0 + x1) / 2), n * FLOOR_H + 0.3, wz((y0 + y1) / 2)]}>
+            <mesh position={[0, 0.45, d / 2 + 0.2]}><boxGeometry args={[w + 1, 0.6, 0.6]} /><meshStandardMaterial color="#6fa865" roughness={1} /></mesh>
+            <mesh position={[0, 0.45, -d / 2 - 0.2]}><boxGeometry args={[w + 1, 0.6, 0.6]} /><meshStandardMaterial color="#6fa865" roughness={1} /></mesh>
+          </group>
+        );
+      })}
+    </group>
+  );
+}
+
 export default function Model3D({ units, highlight, selected, onSelect, labels }: Props) {
   const lobby = useMemo(() => ["11", "12", "13", "14", "15", "16"].map((p) => FOOTPRINTS[p]), []);
   const shore = wx(BEACH_X) + 40; // waterline, east of avenue, promenade and sand
@@ -178,7 +280,9 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
   const palms = useMemo(() => {
     const out: [number, number, number, number][] = [];
     for (let z = -308; z <= 308; z += 14) out.push([shore - 22, z + (z % 28 ? 3 : 0), 8 + ((z / 14) % 3), z * 0.37]);
-    [[300, 180], [380, 760], [980, 120], [1080, 820], [700, 60], [720, 900], [520, 300], [560, 650]].forEach(([x, y], i) => out.push([wx(x), wz(y), 9 + (i % 3), i]));
+    // palm rows lining the pool courtyard and the beach gate (Book, ground floor plan)
+    for (let x = 800; x <= 1130; x += 30) { out.push([wx(x), wz(343), 9 + ((x / 30) % 3), x]); out.push([wx(x), wz(585), 9 + ((x / 30) % 3), x + 1]); }
+    [[700, 450], [760, 520], [640, 540], [880, 560]].forEach(([x, y], i) => out.push([wx(x), wz(y), 8 + (i % 2), i]));
     return out;
   }, [shore]);
   const umbrellas = useMemo(() => {
@@ -188,7 +292,7 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
   }, [shore]);
   const city = useMemo(() => buildCity(wx(300) - 4, shore - 25 - avW - 2, 57), [shore]);
   return (
-    <Canvas style={{ background: "linear-gradient(180deg,#5fa9dc 0%,#a8d4ef 55%,#e3f1f8 100%)" }} camera={{ position: [175, 85, 150], fov: 35, near: 1, far: 5000 }} dpr={[1, 2]} frameloop="demand" shadows onPointerMissed={() => (document.body.style.cursor = "default")}>
+    <Canvas style={{ background: "linear-gradient(180deg,#5fa9dc 0%,#a8d4ef 55%,#e3f1f8 100%)" }} camera={{ position: [125, 62, 108], fov: 35, near: 1, far: 5000 }} dpr={[1, 2]} frameloop="demand" shadows onPointerMissed={() => (document.body.style.cursor = "default")}>
       <fog attach="fog" args={["#e3f1f8", 380, 900]} />
       <hemisphereLight args={["#eaf6ff", "#e8d9b5", 0.85]} />
       <directionalLight position={[90, 110, 60]} intensity={2} color="#fff3dc" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-120} shadow-camera-right={120} shadow-camera-top={120} shadow-camera-bottom={-120} />
@@ -197,14 +301,11 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
         <planeGeometry args={[1000, 2000]} />
         <meshStandardMaterial color="#9a9b97" />
       </mesh>
-      <mesh rotation-x={-Math.PI / 2} position={[wx((300 + BEACH_X) / 2), 0.01, 0]} receiveShadow>
-        <planeGeometry args={[(BEACH_X - 300) * PX, 950 * PX]} />
-        <meshStandardMaterial color="#a9c79a" roughness={1} />
-      </mesh>
+      <SiteGround />
       {/* beachfront avenue, promenade, sand */}
       <mesh rotation-x={-Math.PI / 2} position={[shore - 25 - avW / 2, 0.02, 0]} receiveShadow>
         <planeGeometry args={[avW, 2000]} />
-        <meshStandardMaterial color="#5b6169" roughness={0.9} />
+        <meshStandardMaterial color="#4a5361" roughness={0.9} />
       </mesh>
       <mesh rotation-x={-Math.PI / 2} position={[shore - 25 + 3, 0.03, 0]} receiveShadow>
         <planeGeometry args={[6, 2000]} />
@@ -225,11 +326,11 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
       </mesh>
       <mesh rotation-x={-Math.PI / 2} position={[shore + 4 + 22, 0.04, 0]}>
         <planeGeometry args={[44, 2000]} />
-        <meshPhysicalMaterial color="#35c4bd" roughness={0.15} clearcoat={1} transmission={0} />
+        <meshPhysicalMaterial color="#3cc2b8" roughness={0.15} clearcoat={1} transmission={0} />
       </mesh>
       <mesh rotation-x={-Math.PI / 2} position={[shore + 48 + 800, 0.03, 0]}>
         <planeGeometry args={[1600, 2000]} />
-        <meshPhysicalMaterial color="#2a9fd0" roughness={0.12} clearcoat={1} />
+        <meshPhysicalMaterial color="#1d5f8f" roughness={0.12} clearcoat={1} />
       </mesh>
       <Html position={[shore + 60, 0.5, 0]} center style={{ pointerEvents: "none" }}>
         <span className="whitespace-nowrap text-sm font-medium tracking-wide text-white drop-shadow">{labels.sea}</span>
@@ -246,11 +347,7 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
       {/* palms along the promenade and in the garden, umbrellas on the sand */}
       {palms.map(([x, z, h, r], i) => <Palm key={`p${i}`} x={x} z={z} h={h} r={r} />)}
       {umbrellas.map(([x, z], i) => <Umbrella key={`u${i}`} x={x} z={z} c={i % 3 ? "#f6f1e7" : "#1a9e9a"} />)}
-      {/* pool courtyard */}
-      <mesh rotation-x={-Math.PI / 2} position={[wx(800), 0.05, wz(472)]}>
-        <planeGeometry args={[28, 20]} />
-        <meshPhysicalMaterial color="#4fd1cf" roughness={0.1} clearcoat={1} />
-      </mesh>
+      <Slabs units={units} />
       {/* lobby block under the back wing and lift cores */}
       {lobby.map(([x0, x1, y0, y1], i) => (
         <mesh key={`l${i}`} position={[wx((x0 + x1) / 2), 2, wz((y0 + y1) / 2)]}>
@@ -260,15 +357,15 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
       ))}
       {CORES.map(([x0, x1, y0, y1], i) => (
         <mesh key={`c${i}`} position={[wx((x0 + x1) / 2), (FLOOR_H * 6) / 2, wz((y0 + y1) / 2)]}>
-          <boxGeometry args={[(x1 - x0) * PX, FLOOR_H * 4, (y1 - y0) * PX]} />
-          <meshStandardMaterial color="#d6d8d4" transparent opacity={0.5} />
+          <boxGeometry args={[(x1 - x0) * PX, FLOOR_H * 6, (y1 - y0) * PX]} />
+          <meshStandardMaterial color={SAND} roughness={0.8} />
         </mesh>
       ))}
       {units.map((u) => {
         const av = u.status === "disponivel";
         const match = highlight.has(u.id);
-        const color = av ? (match ? GOLD : "#d9c896") : SOLD;
-        const opacity = av ? 1 : 0.55;
+        const color = av ? (match ? GOLD : HONEY) : SOLD;
+        const opacity = av ? 1 : 0.6;
         return <Box key={u.id} u={u} color={color} opacity={opacity} onSelect={onSelect} selected={selected === u.id} label={av ? labels.available : labels.sold} />;
       })}
       <OrbitControls makeDefault enableDamping target={[5, 6, 0]} minDistance={40} maxDistance={420} maxPolarAngle={Math.PI / 2.15} />
