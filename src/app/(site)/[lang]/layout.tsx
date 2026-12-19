@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     title: { default: t.meta.title, template: `%s · CSQ Vila do Mar` },
     description: t.meta.description,
     alternates: alternates(lang, ""),
-    openGraph: { type: "website", siteName: "CSQ Vila do Mar", locale: localeTags[lang], images: ["/img/frente-mar.jpg"] },
+    openGraph: { type: "website", siteName: "CSQ Vila do Mar", locale: localeTags[lang], images: ["/img/book/mar-fachada.jpg"] },
     twitter: { card: "summary_large_image" },
     appleWebApp: { capable: true, title: "Vila do Mar", statusBarStyle: "black-translucent" },
   };

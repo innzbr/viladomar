@@ -9,7 +9,20 @@ import { Explorer } from "@/components/Explorer";
 import { ContactForm } from "@/components/ContactForm";
 import { JsonLd } from "@/components/JsonLd";
 import { notFound } from "next/navigation";
-import hero from "../../../../public/img/frente-mar.jpg";
+import { dream } from "@/lib/dream";
+import hero from "../../../../public/img/book/mar-fachada.jpg";
+import drone from "../../../../public/img/book/areia-mar-drone.jpg";
+import s1 from "../../../../public/img/book/praia-guardasois.jpg";
+import s2 from "../../../../public/img/book/piscina-borda.jpg";
+import s3 from "../../../../public/img/book/jardim-praia.jpg";
+import s4 from "../../../../public/img/book/cabanas-piscina.jpg";
+import s5 from "../../../../public/img/book/fachada-noite.jpg";
+import r1 from "../../../../public/img/book/lobby.jpg";
+import r2 from "../../../../public/img/book/lounge.jpg";
+import r3 from "../../../../public/img/book/salao-festas.jpg";
+import r4 from "../../../../public/img/book/bar.jpg";
+import r5 from "../../../../public/img/book/academia.jpg";
+import r6 from "../../../../public/img/book/pergola.jpg";
 import aereo from "../../../../public/img/aereo-lazer.jpg";
 import deck from "../../../../public/img/deck-piscina.jpg";
 import raia from "../../../../public/img/piscina-raia.jpg";
@@ -24,6 +37,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const t = getDict(l);
   const inv = await getInventory();
   const s = summary(inv);
+  const dr = dream[l];
 
   const ld = [
     {
@@ -74,6 +88,51 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <h1 className="max-w-3xl text-[42px] sm:text-7xl">{t.hero.title}</h1>
             <Link href="#residencias" className="btn btn-gold">{t.hero.cta}</Link>
           </div>
+        </div>
+      </section>
+
+      {/* Dream: pé na areia */}
+      <section className="relative isolate overflow-hidden">
+        <Image src={drone} alt="" placeholder="blur" fill sizes="100vw" className="-z-10 object-cover" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-cloud/70 via-cloud/20 to-transparent" />
+        <div className="container-x flex min-h-[80svh] flex-col items-center justify-start pt-24 text-center lg:pt-32">
+          <p className="eyebrow">{dr.kicker}</p>
+          <h2 className="mt-4 max-w-4xl text-5xl sm:text-7xl lg:text-8xl">{dr.title}</h2>
+          <p className="mt-6 max-w-2xl text-lg text-ink/80 sm:text-xl">{dr.lead}</p>
+        </div>
+      </section>
+
+      <section aria-label={dr.kicker} className="relative bg-ink">
+        {([s1, s2, s3, s4, s5] as const).map((img, i) => (
+          <figure key={i} className="sticky top-0 h-[100svh] overflow-hidden">
+            <Image src={img} alt={dr.slides[i][0]} placeholder="blur" fill sizes="100vw" className="object-cover" />
+            <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent" />
+            <figcaption className="container-x absolute inset-x-0 bottom-0 pb-[calc(5rem+env(safe-area-inset-bottom))] text-white lg:pb-16">
+              <span className="text-sm font-medium text-gold-bright">{String(i + 1).padStart(2, "0")} / 05</span>
+              <p className="mt-3 max-w-3xl font-display text-4xl font-medium leading-[1.05] tracking-[-0.035em] sm:text-6xl">{dr.slides[i][0]}</p>
+              <p className="mt-3 max-w-xl text-lg text-white/80">{dr.slides[i][1]}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </section>
+
+      <section className="bg-cloud py-20 lg:py-28">
+        <div className="container-x">
+          <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+            <div>
+              <p className="eyebrow">Priscilla Matos</p>
+              <h2 className="mt-3 text-4xl sm:text-6xl">{dr.interiorsTitle}</h2>
+            </div>
+            <p className="text-lg text-muted">{dr.interiorsLead}</p>
+          </div>
+        </div>
+        <div className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 lg:px-[max(40px,calc((100vw-1200px)/2))]">
+          {([r1, r2, r3, r4, r5, r6] as const).map((img, i) => (
+            <figure key={i} className="relative aspect-[4/5] w-[78%] flex-none snap-start overflow-hidden rounded-3xl sm:aspect-[4/3] sm:w-[46%] lg:w-[38%]">
+              <Image src={img} alt={dr.rooms[i]} placeholder="blur" fill sizes="(min-width:1024px) 38vw, 78vw" className="object-cover transition duration-700 hover:scale-105" />
+              <figcaption className="absolute bottom-4 left-4 rounded-full bg-white/90 px-4 py-1.5 text-sm font-medium text-ink backdrop-blur">{dr.rooms[i]}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
