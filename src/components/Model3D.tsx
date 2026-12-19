@@ -32,28 +32,47 @@ function Box({ u, color, opacity, onSelect, selected, label }: { u: Unit; color:
   if (!fp) return null;
   const [x0, x1, y0, y1] = fp;
   const duplex = u.categoria === "Cobertura" && u.tipo === 6;
-  const h = FLOOR_H * (duplex ? 2 : 1) - 0.35;
-  const gap = 0.35;
-  const w = (x1 - x0) * PX - gap;
-  const d = (y1 - y0) * PX - gap;
+  const h = FLOOR_H * (duplex ? 2 : 1) - 0.3;
+  const w = (x1 - x0) * PX;
+  const d = (y1 - y0) * PX;
   const y = u.andar * FLOOR_H + h / 2 + 0.6;
   const clickable = u.status === "disponivel";
+  const av = opacity >= 1;
+  // the apartment itself sits behind a wraparound balcony, like the renders
+  const iw = w - 1.8, id = d - 1.8;
+  const body = selected ? SEA : av ? color : "#f6f3ec";
   return (
-    <mesh
-      position={[wx((x0 + x1) / 2), y, wz((y0 + y1) / 2)]}
-      onPointerOver={(e: ThreeEvent<PointerEvent>) => { e.stopPropagation(); setHover(true); document.body.style.cursor = clickable ? "pointer" : "default"; }}
-      onPointerOut={() => { setHover(false); document.body.style.cursor = "default"; }}
-      onClick={(e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); if (clickable) onSelect(u.id); }}
-    >
-      <boxGeometry args={[w, h, d]} />
-      <meshStandardMaterial color={selected ? SEA : color} transparent={opacity < 1} opacity={opacity} roughness={0.55} metalness={0.05} emissive={selected || hover ? color : "#000"} emissiveIntensity={selected ? 0.25 : hover ? 0.35 : 0} />
-      <Edges color={opacity < 1 ? "#d9d2c3" : "#b98a2a"} />
+    <group position={[wx((x0 + x1) / 2), y, wz((y0 + y1) / 2)]}>
+      <mesh
+        castShadow
+        onPointerOver={(e: ThreeEvent<PointerEvent>) => { e.stopPropagation(); setHover(true); document.body.style.cursor = clickable ? "pointer" : "default"; }}
+        onPointerOut={() => { setHover(false); document.body.style.cursor = "default"; }}
+        onClick={(e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); if (clickable) onSelect(u.id); }}
+      >
+        <boxGeometry args={[iw, h, id]} />
+        <meshStandardMaterial color={body} roughness={av ? 0.45 : 0.85} metalness={av ? 0.1 : 0} emissive={av || selected ? body : "#000"} emissiveIntensity={selected ? 0.3 : av ? (hover ? 0.45 : 0.18) : 0} />
+        {av && <Edges color={selected ? "#0f6f6c" : "#b98a2a"} />}
+      </mesh>
+      {/* glazing bands on the unavailable units read as windows */}
+      {!av && !selected && (
+        <mesh position={[0, 0.25, 0]}>
+          <boxGeometry args={[iw + 0.04, h * 0.62, id + 0.04]} />
+          <meshStandardMaterial color="#9db4c4" roughness={0.2} />
+        </mesh>
+      )}
+      {/* glass balustrade around the balcony */}
+      {[[0, d / 2 - 0.1, w, 0.08], [0, -d / 2 + 0.1, w, 0.08], [w / 2 - 0.1, 0, 0.08, d], [-w / 2 + 0.1, 0, 0.08, d]].map(([gx, gz, gw, gd], i) => (
+        <mesh key={i} position={[gx, -h / 2 + 0.55, gz]}>
+          <boxGeometry args={[gw, 1.05, gd]} />
+          <meshStandardMaterial color={av || selected ? body : "#cfe6ee"} transparent opacity={av || selected ? 0.55 : 0.35} roughness={0.05} />
+        </mesh>
+      ))}
       {(hover || selected) && (
         <Html center position={[0, h / 2 + 1.2, 0]} style={{ pointerEvents: "none" }}>
           <div className="whitespace-nowrap rounded-md bg-ink/90 px-2 py-1 text-xs text-white shadow">{u.apto} · {label}</div>
         </Html>
       )}
-    </mesh>
+    </group>
   );
 }
 
@@ -269,13 +288,59 @@ function Slabs({ units }: { units: Unit[] }) {
       {Object.entries(items.top).map(([pos, n]) => {
         const [x0, x1, y0, y1] = FOOTPRINTS[pos];
         const w = (x1 - x0) * PX, d = (y1 - y0) * PX;
-        return (
-          <group key={`r${pos}`} position={[wx((x0 + x1) / 2), n * FLOOR_H + 0.3, wz((y0 + y1) / 2)]}>
-            <mesh position={[0, 0.45, d / 2 + 0.2]}><boxGeometry args={[w + 1, 0.6, 0.6]} /><meshStandardMaterial color="#6fa865" roughness={1} /></mesh>
-            <mesh position={[0, 0.45, -d / 2 - 0.2]}><boxGeometry args={[w + 1, 0.6, 0.6]} /><meshStandardMaterial color="#6fa865" roughness={1} /></mesh>
-          </group>
-        );
+        const at: [number, number, number] = [wx((x0 + x1) / 2), n * FLOOR_H + 0.3, wz((y0 + y1) / 2)];
+        // stacks that stop below the full height carry the solarium of the unit above (Book, 4th/5th floor plans)
+        return n < 6 ? <Rooftop key={`r${pos}`} at={at} w={w} d={d} north={at[2] < 0} /> : <Roof key={`r${pos}`} at={at} w={w} d={d} />;
       })}
+    </group>
+  );
+}
+
+const GREEN = "#6fa865";
+
+/** Final roof: white slab with planted edges. */
+function Roof({ at, w, d }: { at: [number, number, number]; w: number; d: number }) {
+  return (
+    <group position={at}>
+      <mesh receiveShadow><boxGeometry args={[w + 0.7, 0.3, d + 0.7]} /><meshStandardMaterial color="#f4f1ea" roughness={0.9} /></mesh>
+      <mesh position={[0, 0.45, d / 2 - 0.1]}><boxGeometry args={[w + 0.6, 0.6, 0.7]} /><meshStandardMaterial color={GREEN} roughness={1} /></mesh>
+      <mesh position={[0, 0.45, -d / 2 + 0.1]}><boxGeometry args={[w + 0.6, 0.6, 0.7]} /><meshStandardMaterial color={GREEN} roughness={1} /></mesh>
+    </group>
+  );
+}
+
+/**
+ * Private solarium, as drawn for the penthouses: porcelain deck, planters on
+ * the perimeter, quarter-round wooden deck with jacuzzi, loungers and an
+ * outdoor dining table.
+ */
+function Rooftop({ at, w, d, north }: { at: [number, number, number]; w: number; d: number; north: boolean }) {
+  const r = Math.min(w, d) * 0.42;
+  const cx = w / 2 - 0.9, cz = (north ? -1 : 1) * (d / 2 - 0.9); // beach-side outer corner
+  const t0 = north ? Math.PI : Math.PI / 2; // sector opens toward the deck
+  return (
+    <group position={at}>
+      <mesh receiveShadow><boxGeometry args={[w + 0.7, 0.3, d + 0.7]} /><meshStandardMaterial color="#cfd1ce" roughness={0.8} /></mesh>
+      {/* perimeter planters and glass parapet */}
+      {[[0, d / 2, w + 0.6, 0.8], [0, -d / 2, w + 0.6, 0.8], [w / 2, 0, 0.8, d], [-w / 2, 0, 0.8, d]].map(([x, z, pw, pd], i) => (
+        <mesh key={i} position={[x, 0.45, z]}><boxGeometry args={[pw, 0.6, pd]} /><meshStandardMaterial color={GREEN} roughness={1} /></mesh>
+      ))}
+      {/* wooden deck and jacuzzi */}
+      <mesh rotation-x={-Math.PI / 2} position={[cx, 0.17, cz]}>
+        <circleGeometry args={[r, 24, t0, Math.PI / 2]} />
+        <meshStandardMaterial color="#9c6b3f" roughness={0.7} />
+      </mesh>
+      <group position={[cx - r * 0.45, 0.4, cz + (north ? 1 : -1) * r * 0.45]}>
+        <mesh><cylinderGeometry args={[1.1, 1.1, 0.5, 24]} /><meshStandardMaterial color="#f7f7f4" /></mesh>
+        <mesh position={[0, 0.26, 0]} rotation-x={-Math.PI / 2}><circleGeometry args={[0.85, 24]} /><meshStandardMaterial color="#5fd0d6" roughness={0.1} /></mesh>
+      </group>
+      {/* loungers */}
+      {[-1.5, -0.5, 0.5, 1.5].map((x, i) => (
+        <mesh key={`l${i}`} position={[x - w * 0.1, 0.3, (north ? 1 : -1) * (d / 2 - 2.2)]}><boxGeometry args={[0.65, 0.2, 1.9]} /><meshStandardMaterial color="#8c8a76" /></mesh>
+      ))}
+      {/* dining table and outdoor kitchen */}
+      <mesh position={[-w * 0.15, 0.55, (north ? -1 : 1) * d * 0.12]} castShadow><boxGeometry args={[2.4, 0.08, 1]} /><meshStandardMaterial color="#9c6b3f" /></mesh>
+      <mesh position={[-w / 2 + 1.1, 0.6, 0]} castShadow><boxGeometry args={[0.6, 0.9, Math.min(3.2, d - 2)]} /><meshStandardMaterial color="#2b2f33" /></mesh>
     </group>
   );
 }
@@ -372,24 +437,8 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
         const av = u.status === "disponivel";
         const match = highlight.has(u.id);
         const color = av ? (match ? GOLD : HONEY) : SOLD;
-        const opacity = av ? 1 : 0.32;
+        const opacity = av ? 1 : 0.5;
         return <Box key={u.id} u={u} color={color} opacity={opacity} onSelect={onSelect} selected={selected === u.id} label={av ? labels.available : labels.sold} />;
-      })}
-      {/* beacons above every available unit, so they read from any angle */}
-      {units.filter((u) => u.status === "disponivel" && FOOTPRINTS[u.apto.slice(1)]).map((u) => {
-        const [x0, x1, y0, y1] = FOOTPRINTS[u.apto.slice(1)];
-        const top = u.andar * FLOOR_H + 0.6 + FLOOR_H * (u.categoria === "Cobertura" && u.tipo === 6 ? 2 : 1);
-        const tip = FLOOR_H * 6 + 9;
-        const sel = selected === u.id;
-        return (
-          <group key={`bc${u.id}`} position={[wx((x0 + x1) / 2), 0, wz((y0 + y1) / 2)]}>
-            <mesh position={[0, (top + tip) / 2, 0]}><cylinderGeometry args={[0.08, 0.08, tip - top, 6]} /><meshBasicMaterial color={sel ? SEA : GOLD} /></mesh>
-            <mesh position={[0, tip, 0]} onClick={(e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); onSelect(u.id); }}>
-              <sphereGeometry args={[sel ? 2.4 : 1.9, 20, 20]} />
-              <meshStandardMaterial color={sel ? SEA : GOLD} emissive={sel ? SEA : GOLD} emissiveIntensity={0.45} />
-            </mesh>
-          </group>
-        );
       })}
       <OrbitControls makeDefault enableDamping target={[5, 6, 0]} minDistance={40} maxDistance={420} maxPolarAngle={Math.PI / 2.15} />
     </Canvas>
