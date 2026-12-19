@@ -203,7 +203,7 @@ function Block({ r, y0 = 0, h, color, ...m }: { r: [number, number, number, numb
  * lap lane, kids pool, wooden deck island, spa) and the mini football pitch.
  */
 function SiteGround() {
-  const water = <meshPhysicalMaterial color="#35c6c0" roughness={0.08} clearcoat={1} />;
+  const water = <meshPhysicalMaterial color="#22b8c4" roughness={0.04} clearcoat={1} emissive="#0c6f78" emissiveIntensity={0.25} />;
   return (
     <group>
       <Flat r={[262, BEACH_X, 37, 928]} y={0.01} color="#efe8d8" />
@@ -213,11 +213,18 @@ function SiteGround() {
       <Flat r={[560, 620, 530, 610]} y={0.03} color="#9cc788" />
       {/* pergola (caramanchão) */}
       {[0, 1, 2, 3, 4].map((i) => <Block key={i} r={[610 + i * 14, 616 + i * 14, 372, 445]} y0={2.6} h={0.25} color={WOOD} />)}
-      {/* pool complex */}
-      <Flat r={[858, 1136, 366, 580]} y={0.035} color="#e7dcc4" />
-      <Flat r={[868, 1128, 372, 572]} y={0.05}>{water}</Flat>
-      <Block r={[868, 1034, 380, 496]} h={0.5} color={WOOD} roughness={0.7} />
-      <Flat r={[1034, 1110, 384, 410]} y={0.06}><meshPhysicalMaterial color="#7fdcd4" roughness={0.1} clearcoat={1} /></Flat>
+      {/* pool complex: long pool running from the garden to the beach gate */}
+      <Flat r={[852, 1140, 362, 584]} y={0.035} color="#f7f2e8" />
+      <Flat r={[864, 1130, 374, 572]} y={0.06}>{water}</Flat>
+      <Flat r={[864, 1130, 500, 520]} y={0.07}><meshPhysicalMaterial color="#5fd8d2" roughness={0.05} clearcoat={1} /></Flat>
+      {/* wooden deck terrace with umbrellas (north side) and the kids pool */}
+      <Block r={[864, 985, 374, 462]} h={0.35} color="#d9b98a" roughness={0.7} />
+      {[[895, 400], [940, 395], [905, 440], [955, 440]].map(([x, y], i) => <Umbrella key={`pd${i}`} x={wx(x)} z={wz(y)} c="#f6f1e7" />)}
+      <Flat r={[1000, 1110, 380, 404]} y={0.075}><meshPhysicalMaterial color="#8be3dc" roughness={0.05} clearcoat={1} /></Flat>
+      {/* sun loungers along the south edge */}
+      {[880, 905, 930, 955, 980, 1005, 1030].map((x, i) => (
+        <mesh key={`sl${i}`} position={[wx(x), 0.25, wz(578)]} castShadow><boxGeometry args={[0.7, 0.2, 1.9]} /><meshStandardMaterial color="#1a9e9a" /></mesh>
+      ))}
       {/* spa pergola */}
       {[0, 1, 2].map((i) => <Block key={`s${i}`} r={[1078 + i * 16, 1086 + i * 16, 520, 572]} y0={2.6} h={0.25} color={WOOD} />)}
       {/* mini pitch and playground */}
@@ -292,7 +299,7 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
   }, [shore]);
   const city = useMemo(() => buildCity(wx(300) - 4, shore - 25 - avW - 2, 57), [shore]);
   return (
-    <Canvas style={{ background: "linear-gradient(180deg,#5fa9dc 0%,#a8d4ef 55%,#e3f1f8 100%)" }} camera={{ position: [125, 62, 108], fov: 35, near: 1, far: 5000 }} dpr={[1, 2]} frameloop="demand" shadows onPointerMissed={() => (document.body.style.cursor = "default")}>
+    <Canvas style={{ background: "linear-gradient(180deg,#5fa9dc 0%,#a8d4ef 55%,#e3f1f8 100%)" }} camera={{ position: (typeof window !== "undefined" && window.innerWidth < 640 ? [185, 105, 55] : [140, 70, 45]) as [number, number, number], fov: 35, near: 1, far: 5000 }} dpr={[1, 2]} frameloop="demand" shadows onPointerMissed={() => (document.body.style.cursor = "default")}>
       <fog attach="fog" args={["#e3f1f8", 380, 900]} />
       <hemisphereLight args={["#eaf6ff", "#e8d9b5", 0.85]} />
       <directionalLight position={[90, 110, 60]} intensity={2} color="#fff3dc" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-120} shadow-camera-right={120} shadow-camera-top={120} shadow-camera-bottom={-120} />
