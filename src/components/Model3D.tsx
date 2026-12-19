@@ -372,8 +372,24 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
         const av = u.status === "disponivel";
         const match = highlight.has(u.id);
         const color = av ? (match ? GOLD : HONEY) : SOLD;
-        const opacity = av ? 1 : 0.6;
+        const opacity = av ? 1 : 0.32;
         return <Box key={u.id} u={u} color={color} opacity={opacity} onSelect={onSelect} selected={selected === u.id} label={av ? labels.available : labels.sold} />;
+      })}
+      {/* beacons above every available unit, so they read from any angle */}
+      {units.filter((u) => u.status === "disponivel" && FOOTPRINTS[u.apto.slice(1)]).map((u) => {
+        const [x0, x1, y0, y1] = FOOTPRINTS[u.apto.slice(1)];
+        const top = u.andar * FLOOR_H + 0.6 + FLOOR_H * (u.categoria === "Cobertura" && u.tipo === 6 ? 2 : 1);
+        const tip = FLOOR_H * 6 + 9;
+        const sel = selected === u.id;
+        return (
+          <group key={`bc${u.id}`} position={[wx((x0 + x1) / 2), 0, wz((y0 + y1) / 2)]}>
+            <mesh position={[0, (top + tip) / 2, 0]}><cylinderGeometry args={[0.08, 0.08, tip - top, 6]} /><meshBasicMaterial color={sel ? SEA : GOLD} /></mesh>
+            <mesh position={[0, tip, 0]} onClick={(e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); onSelect(u.id); }}>
+              <sphereGeometry args={[sel ? 2.4 : 1.9, 20, 20]} />
+              <meshStandardMaterial color={sel ? SEA : GOLD} emissive={sel ? SEA : GOLD} emissiveIntensity={0.45} />
+            </mesh>
+          </group>
+        );
       })}
       <OrbitControls makeDefault enableDamping target={[5, 6, 0]} minDistance={40} maxDistance={420} maxPolarAngle={Math.PI / 2.15} />
     </Canvas>

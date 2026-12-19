@@ -154,8 +154,8 @@
    "vagas": 2,
    "box": "103",
    "area": 166.1,
-   "preco": 2661919.98,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-002",
@@ -168,8 +168,8 @@
    "vagas": 2,
    "box": "105",
    "area": 170.11,
-   "preco": 2840056.74,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-003",
@@ -182,8 +182,8 @@
    "vagas": 2,
    "box": "106",
    "area": 199.33,
-   "preco": 3395805.41,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-004",
@@ -196,8 +196,8 @@
    "vagas": 2,
    "box": "012",
    "area": 171.18,
-   "preco": 3042665.54,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-005",
@@ -210,8 +210,8 @@
    "vagas": 2,
    "box": "013",
    "area": 171.15,
-   "preco": 3176488.52,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-101",
@@ -252,8 +252,8 @@
    "vagas": 2,
    "box": "114",
    "area": null,
-   "preco": null,
-   "status": "vendida"
+   "preco": 2737700.0,
+   "status": "disponivel"
   },
   {
    "id": "VM-104",
@@ -266,8 +266,8 @@
    "vagas": 2,
    "box": "113",
    "area": 132.48,
-   "preco": 2914560.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-105",
@@ -280,8 +280,8 @@
    "vagas": 2,
    "box": "014",
    "area": 132.93,
-   "preco": 3190320.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-201",
@@ -294,8 +294,8 @@
    "vagas": 2,
    "box": "07",
    "area": 133.09,
-   "preco": 2661800.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-202",
@@ -308,8 +308,8 @@
    "vagas": 2,
    "box": "102",
    "area": 132.06,
-   "preco": 2773260.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-203",
@@ -364,8 +364,8 @@
    "vagas": 2,
    "box": "03",
    "area": 134.58,
-   "preco": 2826180.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-302",
@@ -378,8 +378,8 @@
    "vagas": 2,
    "box": "06",
    "area": 132.48,
-   "preco": 2914560.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-303",
@@ -406,8 +406,8 @@
    "vagas": 2,
    "box": "119",
    "area": 132.48,
-   "preco": 3179520.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-305",
@@ -434,8 +434,8 @@
    "vagas": 2,
    "box": "01",
    "area": 133.63,
-   "preco": 2939860.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-402",
@@ -448,8 +448,8 @@
    "vagas": 2,
    "box": "02",
    "area": 133.06,
-   "preco": 3060380.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-403",
@@ -490,8 +490,8 @@
    "vagas": 2,
    "box": "077",
    "area": 132.79,
-   "preco": 3186960.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-022",
@@ -518,8 +518,8 @@
    "vagas": 2,
    "box": "017",
    "area": 171.7,
-   "preco": 3094499.75,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-024",
@@ -532,8 +532,8 @@
    "vagas": 2,
    "box": "018",
    "area": 200.37,
-   "preco": 3462830.36,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-025",
@@ -574,8 +574,8 @@
    "vagas": 2,
    "box": "25",
    "area": 133.18,
-   "preco": 3329500.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-123",
@@ -588,8 +588,8 @@
    "vagas": 2,
    "box": "26",
    "area": 133.25,
-   "preco": 3064750.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-124",
@@ -602,8 +602,8 @@
    "vagas": 2,
    "box": "19",
    "area": 153.8,
-   "preco": 3383600.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-125",
@@ -616,8 +616,8 @@
    "vagas": 2,
    "box": "83",
    "area": 133.76,
-   "preco": 2675200.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-126",
@@ -630,8 +630,8 @@
    "vagas": 2,
    "box": "84",
    "area": 134.61,
-   "preco": 2557590.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-222",
@@ -658,8 +658,8 @@
    "vagas": 2,
    "box": "38",
    "area": 132.57,
-   "preco": 3181680.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-224",
@@ -686,8 +686,8 @@
    "vagas": 2,
    "box": "80",
    "area": 133.72,
-   "preco": 2941840.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-226",
@@ -700,8 +700,8 @@
    "vagas": 2,
    "box": "81",
    "area": null,
-   "preco": null,
-   "status": "vendida"
+   "preco": 2717400.0,
+   "status": "disponivel"
   },
   {
    "id": "VM-322",
@@ -756,8 +756,8 @@
    "vagas": 2,
    "box": "65",
    "area": 132.21,
-   "preco": 3040830.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-326",
@@ -798,8 +798,8 @@
    "vagas": 2,
    "box": "71",
    "area": 133.77,
-   "preco": 3210480.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-426",
@@ -812,8 +812,8 @@
    "vagas": 2,
    "box": "72",
    "area": 133.4,
-   "preco": 3068200.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-525",
@@ -840,8 +840,8 @@
    "vagas": 2,
    "box": "67",
    "area": 132.98,
-   "preco": 3191520.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-017",
@@ -854,8 +854,8 @@
    "vagas": 2,
    "box": "041",
    "area": 185.44,
-   "preco": 3359372.87,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-018",
@@ -868,8 +868,8 @@
    "vagas": 2,
    "box": "042",
    "area": null,
-   "preco": null,
-   "status": "vendida"
+   "preco": 3343680.0,
+   "status": "disponivel"
   },
   {
    "id": "VM-019",
@@ -882,8 +882,8 @@
    "vagas": 2,
    "box": "043",
    "area": 184.6,
-   "preco": 3459998.28,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-116",
@@ -896,8 +896,8 @@
    "vagas": 2,
    "box": "82",
    "area": 134.38,
-   "preco": 3225120.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-117",
@@ -924,8 +924,8 @@
    "vagas": 2,
    "box": "28",
    "area": 133.45,
-   "preco": 3603150.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-119",
@@ -952,8 +952,8 @@
    "vagas": 2,
    "box": "79",
    "area": 134.7,
-   "preco": 3367500.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-217",
@@ -994,8 +994,8 @@
    "vagas": 2,
    "box": "24",
    "area": null,
-   "preco": null,
-   "status": "vendida"
+   "preco": 3228250.0,
+   "status": "disponivel"
   },
   {
    "id": "VM-316",
@@ -1008,8 +1008,8 @@
    "vagas": 2,
    "box": "66",
    "area": 132.85,
-   "preco": 3454100.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-317",
@@ -1106,8 +1106,8 @@
    "vagas": 2,
    "box": "107",
    "area": 184.84,
-   "preco": 3518315.47,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-009",
@@ -1120,8 +1120,8 @@
    "vagas": 2,
    "box": "109",
    "area": 184.72,
-   "preco": 3457012.15,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-010",
@@ -1190,8 +1190,8 @@
    "vagas": 2,
    "box": "98",
    "area": 132.63,
-   "preco": 3315750.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-208",
@@ -1232,8 +1232,8 @@
    "vagas": 2,
    "box": "020",
    "area": 133.05,
-   "preco": 3858450.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-211",
@@ -1302,8 +1302,8 @@
    "vagas": 2,
    "box": "97",
    "area": 132.63,
-   "preco": 3581010.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-410",
@@ -1344,8 +1344,8 @@
    "vagas": 2,
    "box": "85",
    "area": 134.7,
-   "preco": 3771600.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-112",
@@ -1386,8 +1386,8 @@
    "vagas": 3,
    "box": "51",
    "area": 152.83,
-   "preco": 4584900.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-115",
@@ -1512,8 +1512,8 @@
    "vagas": 3,
    "box": "47",
    "area": 148.52,
-   "preco": 4752640.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-412",
@@ -1526,8 +1526,8 @@
    "vagas": 3,
    "box": "89",
    "area": 150.1,
-   "preco": 4953300.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-413",
@@ -1568,8 +1568,8 @@
    "vagas": 3,
    "box": "58",
    "area": 148.5,
-   "preco": 4900500.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-512",
@@ -1582,8 +1582,8 @@
    "vagas": 3,
    "box": "92",
    "area": 148.33,
-   "preco": 5191550.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-513",
@@ -1736,8 +1736,8 @@
    "vagas": 3,
    "box": "37",
    "area": 157.83,
-   "preco": 6076455.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-206",
@@ -1806,8 +1806,8 @@
    "vagas": 3,
    "box": "108",
    "area": null,
-   "preco": null,
-   "status": "vendida"
+   "preco": 8289000.0,
+   "status": "disponivel"
   },
   {
    "id": "VM-307",
@@ -1848,8 +1848,8 @@
    "vagas": 4,
    "box": "52",
    "area": 280.4,
-   "preco": 8412000.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-404",
@@ -1862,8 +1862,8 @@
    "vagas": 4,
    "box": "100",
    "area": 261.03,
-   "preco": 7830900.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-409",
@@ -1876,8 +1876,8 @@
    "vagas": 4,
    "box": "124",
    "area": 260.59,
-   "preco": 7817700.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-418",
@@ -1890,8 +1890,8 @@
    "vagas": 4,
    "box": "45",
    "area": 261.36,
-   "preco": 7840800.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-423",
@@ -1918,8 +1918,8 @@
    "vagas": 4,
    "box": "87",
    "area": 281.1,
-   "preco": 9838500.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   },
   {
    "id": "VM-510",
@@ -1960,8 +1960,8 @@
    "vagas": 4,
    "box": "068",
    "area": 279.65,
-   "preco": 9787750.0,
-   "status": "disponivel"
+   "preco": null,
+   "status": "vendida"
   }
  ]
 }

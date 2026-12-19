@@ -9,7 +9,7 @@ export function conciergeSystem(inv: Inventory) {
   const e = inv.empreendimento;
   const units = inv.unidades
     .filter(isAvailable)
-    .map((u) => `${u.apto} | ${u.categoria} tipo ${u.tipo} | ${u.posicao} | andar ${u.andar} | ${u.area} m² | ${u.vagas} vagas | R$ ${Math.round(u.preco!).toLocaleString("pt-BR")}`)
+    .map((u) => `${u.apto} | ${u.categoria} tipo ${u.tipo} | ${u.posicao} | andar ${u.andar} | ${u.area ? `${u.area} m²` : "área privativa a confirmar"} | ${u.vagas} vagas | R$ ${Math.round(u.preco!).toLocaleString("pt-BR")}`)
     .join("\n");
   const plan = inv.plano_pagamento.map((p) => `${p.pct}% em ${p.n}x (${p.k})`).join(", ");
   return `You are the online concierge of CSQ Vila do Mar, a beachfront residential development in João Pessoa, Brazil, speaking with prospective buyers from abroad (Portugal, Europe, the United States, Argentina, Brazilians living overseas). A human sales advisor reads every conversation.

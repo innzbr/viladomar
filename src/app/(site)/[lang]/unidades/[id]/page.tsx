@@ -141,7 +141,7 @@ export default async function UnitPage({ params }: PageProps<"/[lang]/unidades/[
                   <Link href={`/${l}/unidades/${o.apto}`} className="block card p-5 transition hover:border-ink/30">
                     <span className="text-2xl font-medium tracking-tight">{o.apto}</span>
                     <Price brl={o.preco!} lang={l} className="float-right font-medium" />
-                    <p className="text-sm text-muted">{t.positions[o.posicao] ?? o.posicao} · {num(o.area ?? 0, l, 2)} m²</p>
+                    <p className="text-sm text-muted">{t.positions[o.posicao] ?? o.posicao}{o.area ? ` · ${num(o.area, l, 2)} m²` : ""}</p>
                   </Link>
                 </li>
               ))}

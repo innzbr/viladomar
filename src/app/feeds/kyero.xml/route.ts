@@ -28,7 +28,7 @@ export async function GET() {
     <beds>${t?.suites ?? 3}</beds>
     <baths>${(t?.suites ?? 3) + 1}</baths>
     <pool>1</pool>
-    <surface_area><built>${Math.round(u.area ?? 0)}</built></surface_area>
+    ${u.area ? `<surface_area><built>${Math.round(u.area)}</built></surface_area>` : ""}
     <url><en>${SITE_URL}/en/unidades/${u.apto}</en><es>${SITE_URL}/es/unidades/${u.apto}</es><de>${SITE_URL}/de/unidades/${u.apto}</de><fr>${SITE_URL}/fr/unidades/${u.apto}</fr><it>${SITE_URL}/it/unidades/${u.apto}</it></url>
     <desc>
 ${(["en", "es", "de", "fr", "it", "pt"] as const).map((l) => `      <${l}>${esc(unitDesc(inv, u, l))}</${l}>`).join("\n")}

@@ -130,7 +130,7 @@ export function Explorer({ inv, lang, t }: { inv: Inventory; lang: Locale; t: Di
                   </td>
                   <td className="hidden md:table-cell md:px-4 md:py-4">{u.andar === 0 ? t.unit.ground : u.andar}</td>
                   <td className="col-start-1 row-start-3 text-muted md:px-4 md:py-4 md:text-right md:text-ink">
-                    {num(u.area ?? 0, lang, 2)} m²<span className="md:hidden"> · {u.andar === 0 ? t.unit.ground : `${t.unit.floor} ${u.andar}`}</span>
+                    {u.area ? `${num(u.area, lang, 2)} m²` : "–"}<span className="md:hidden"> · {u.andar === 0 ? t.unit.ground : `${t.unit.floor} ${u.andar}`}</span>
                   </td>
                   <td className="col-start-2 row-start-1 text-right md:px-4 md:py-4">
                     <Price brl={u.preco!} lang={lang} className="font-medium" />
@@ -162,7 +162,7 @@ function UnitPanel({ u, inv, lang, t }: { u: Unit; inv: Inventory; lang: Locale;
       {u.preco && <Price brl={u.preco} lang={lang} className="mt-2 block text-2xl font-medium tracking-tight" />}
       <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-line pt-5 text-sm">
         <dt className="text-muted">{t.unit.area}</dt>
-        <dd>{num(u.area ?? 0, lang, 2)} m²</dd>
+        <dd>{u.area ? `${num(u.area, lang, 2)} m²` : "–"}</dd>
         <dt className="text-muted">{t.unit.position}</dt>
         <dd>{t.positions[u.posicao] ?? u.posicao}</dd>
         <dt className="text-muted">{t.unit.floor}</dt>
