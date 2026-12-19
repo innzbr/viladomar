@@ -31,8 +31,8 @@ function Box({ u, color, opacity, onSelect, selected, label }: { u: Unit; color:
   const fp = FOOTPRINTS[pos];
   if (!fp) return null;
   const [x0, x1, y0, y1] = fp;
-  const duplex = u.categoria === "Cobertura" && u.tipo === 6;
-  const h = FLOOR_H * (duplex ? 2 : 1) - 0.3;
+  // the duplex upper level is the open solarium, so the volume is one storey (same level as the 4th floor)
+  const h = FLOOR_H - 0.3;
   const w = (x1 - x0) * PX;
   const d = (y1 - y0) * PX;
   const y = u.andar * FLOOR_H + h / 2 + 0.6;
@@ -268,7 +268,7 @@ function Slabs({ units }: { units: Unit[] }) {
       if (!FOOTPRINTS[pos]) continue;
       const duplex = u.categoria === "Cobertura" && u.tipo === 6;
       out.push({ pos, andar: u.andar, duplex });
-      top[pos] = Math.max(top[pos] ?? 0, u.andar + (duplex ? 2 : 1));
+      top[pos] = Math.max(top[pos] ?? 0, u.andar + 1);
     }
     return { out, top };
   }, [units]);
@@ -427,11 +427,27 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
           <meshStandardMaterial color={DIM} />
         </mesh>
       ))}
-      {CORES.map(([x0, x1, y0, y1], i) => (
-        <mesh key={`c${i}`} position={[wx((x0 + x1) / 2), (FLOOR_H * 6) / 2, wz((y0 + y1) / 2)]}>
-          <boxGeometry args={[(x1 - x0) * PX, FLOOR_H * 6, (y1 - y0) * PX]} />
-          <meshStandardMaterial color={SAND} roughness={0.8} />
-        </mesh>
+      {/* lift cores of the back wing, with the same facade rhythm as the apartments */}
+      {CORES.slice(0, 2).map(([x0, x1, y0, y1], i) => (
+        <group key={`c${i}`} position={[wx((x0 + x1) / 2), 0, wz((y0 + y1) / 2)]}>
+          <mesh position={[0, (FLOOR_H * 6 + 0.3) / 2, 0]} castShadow>
+            <boxGeometry args={[(x1 - x0) * PX - 1.8, FLOOR_H * 6 + 0.3, (y1 - y0) * PX - 1.8]} />
+            <meshStandardMaterial color="#f6f3ec" roughness={0.85} />
+          </mesh>
+          {Array.from({ length: 6 }, (_, k) => (
+            <group key={k}>
+              <mesh position={[0, k * FLOOR_H + 0.6 + FLOOR_H * 0.45, 0]}>
+                <boxGeometry args={[(x1 - x0) * PX - 1.76, (FLOOR_H - 0.3) * 0.62, (y1 - y0) * PX - 1.76]} />
+                <meshStandardMaterial color="#9db4c4" roughness={0.2} />
+              </mesh>
+              <mesh position={[0, k * FLOOR_H + 0.45, 0]}>
+                <boxGeometry args={[(x1 - x0) * PX + 0.7, 0.3, (y1 - y0) * PX + 0.7]} />
+                <meshStandardMaterial color="#fbf8f2" />
+              </mesh>
+            </group>
+          ))}
+          <Roof at={[0, 6 * FLOOR_H + 0.3, 0]} w={(x1 - x0) * PX} d={(y1 - y0) * PX} />
+        </group>
       ))}
       {units.map((u) => {
         const av = u.status === "disponivel";
