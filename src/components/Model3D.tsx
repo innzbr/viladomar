@@ -13,7 +13,7 @@ type Props = {
   labels: { available: string; sold: string; sea: string };
 };
 
-const GOLD = "#d4a548";
+const GOLD = "#f2bf52";
 const SEA = "#1a9e9a";
 const SOLD = "#e8ebe9";
 const DIM = "#b9b49a";
@@ -44,7 +44,7 @@ function Box({ u, color, opacity, onSelect, selected, label }: { u: Unit; color:
     >
       <boxGeometry args={[w, h, d]} />
       <meshStandardMaterial color={selected ? SEA : color} transparent={opacity < 1} opacity={opacity} roughness={0.55} metalness={0.05} emissive={selected || hover ? color : "#000"} emissiveIntensity={selected ? 0.25 : hover ? 0.35 : 0} />
-      <Edges color={opacity < 1 ? "#c5cbc8" : "#7d6a35"} />
+      <Edges color={opacity < 1 ? "#c5cbc8" : "#b98a2a"} />
       {(hover || selected) && (
         <Html center position={[0, h / 2 + 1.2, 0]} style={{ pointerEvents: "none" }}>
           <div className="whitespace-nowrap rounded-md bg-ink/90 px-2 py-1 text-xs text-white shadow">{u.apto} · {label}</div>

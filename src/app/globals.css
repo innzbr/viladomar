@@ -11,9 +11,10 @@
   --color-lagoon: #1a9e9a;
   --color-lagoon-soft: #dff3f1;
   /* Conquista: dourado quente (prêmio, prestígio) */
-  --color-gold: #d4a548;
-  --color-gold-bright: #e9c46a;
-  --color-gold-soft: #f8edd3;
+  --color-gold: #f2bf52;
+  --color-gold-bright: #ffe2a0;
+  --color-gold-ink: #a87618;
+  --color-gold-soft: #fdf1d6;
   /* Lar: areia e marfim (acolhimento, tendência 2026 de neutros quentes) */
   --color-mist: #f5efe4;
   --color-cloud: #fbf8f2;
@@ -38,20 +39,21 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
 @media (min-width: 1024px) { .container-x { padding-inline: 40px; } }
 
 /* Section label above a heading */
-.eyebrow { font-size: 13px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-gold); }
+.eyebrow { font-size: 13px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-gold-ink); }
+.band-ocean .eyebrow, .bg-ink .eyebrow { color: var(--color-gold-bright); }
 /* Hairline card */
 .card { background: #fff; border: 1px solid var(--color-line); border-radius: 24px; box-shadow: 0 1px 2px rgba(14,31,53,.04), 0 16px 40px -16px rgba(14,31,53,.14); }
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; height: 48px; padding-inline: 24px; border-radius: 999px; font-weight: 500; transition: background .15s, color .15s, box-shadow .15s; }
 .btn-dark { background: var(--color-ink); color: #fff; }
 .btn-dark:hover { background: var(--color-graphite); }
-.btn-gold { background: linear-gradient(135deg, var(--color-gold-bright), var(--color-gold)); color: var(--color-ink); box-shadow: 0 8px 24px -8px rgba(212,165,72,.6); }
-.btn-gold:hover { filter: brightness(1.05); box-shadow: 0 10px 28px -8px rgba(212,165,72,.75); }
+.btn-gold { background: linear-gradient(135deg, var(--color-gold-bright), var(--color-gold)); color: var(--color-ink); box-shadow: 0 8px 24px -8px rgba(242,191,82,.55); }
+.btn-gold:hover { filter: brightness(1.05); box-shadow: 0 10px 28px -8px rgba(242,191,82,.7); }
 .btn-light { background: #fff; color: var(--color-ink); }
 .btn-line { box-shadow: inset 0 0 0 1px currentColor; }
 /* Tick bullet */
 .tick { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; background: var(--color-lagoon-soft); color: var(--color-lagoon); }
 
 /* Deep ocean band with a warm glow: night sea under golden light */
-.band-ocean { background: radial-gradient(120% 90% at 85% 0%, rgba(26,158,154,.28) 0%, transparent 55%), radial-gradient(90% 80% at 0% 100%, rgba(212,165,72,.16) 0%, transparent 60%), linear-gradient(180deg, var(--color-ocean), var(--color-ink)); }
+.band-ocean { background: radial-gradient(120% 90% at 85% 0%, rgba(26,158,154,.28) 0%, transparent 55%), radial-gradient(90% 80% at 0% 100%, rgba(242,191,82,.18) 0%, transparent 60%), linear-gradient(180deg, var(--color-ocean), var(--color-ink)); }
 .text-gold-grad { background: linear-gradient(135deg, var(--color-gold-bright), var(--color-gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }

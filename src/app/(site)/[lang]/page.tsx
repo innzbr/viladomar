@@ -88,7 +88,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-white/15 sm:grid-cols-4">
             {stats.map(([k, v]) => (
               <div key={k} className="bg-ink/55 p-5 backdrop-blur lg:p-6">
-                <dd className="font-display text-2xl font-medium tracking-tight text-gold-grad sm:text-4xl">{v}</dd>
+                <dd className="font-display text-[22px] font-medium tracking-tight text-gold-grad sm:text-4xl">{v}</dd>
                 <dt className="mt-2 text-sm text-white/60">{k}</dt>
               </div>
             ))}
