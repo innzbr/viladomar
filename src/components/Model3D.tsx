@@ -257,6 +257,23 @@ function Block({ r, y0 = 0, h, color, ...m }: { r: [number, number, number, numb
   );
 }
 
+/** Courtyard trees (frangipani and broadleaf) traced from the courtyard render. */
+const GARDEN_TREES: [number, number, number][] = [
+  [580, 405, 1], [615, 420, 0.9], [655, 405, 1.1], [700, 418, 1], [745, 402, 0.9], [790, 420, 1.1], [830, 405, 0.9],
+  [585, 540, 1], [630, 520, 1.1], [680, 545, 0.9], [725, 525, 1], [770, 548, 1.1], [815, 522, 0.9], [850, 545, 1],
+  [640, 375, 0.8], [760, 372, 0.8], [700, 575, 0.8], [600, 575, 0.8],
+];
+
+function GTree({ x, z, s = 1, y0 = 0 }: { x: number; z: number; s?: number; y0?: number }) {
+  return (
+    <group position={[x, y0, z]} scale={s}>
+      <mesh position={[0, 1.2, 0]}><cylinderGeometry args={[0.15, 0.22, 2.4, 5]} /><meshStandardMaterial color="#8a6a48" /></mesh>
+      <mesh position={[0, 3.2, 0]} castShadow><icosahedronGeometry args={[2, 1]} /><meshStandardMaterial color="#4f8f4a" roughness={0.9} flatShading /></mesh>
+      <mesh position={[0.9, 3.9, 0.4]}><icosahedronGeometry args={[1.1, 0]} /><meshStandardMaterial color="#6aa85e" roughness={0.9} flatShading /></mesh>
+    </group>
+  );
+}
+
 /**
  * Ground floor as drawn in the Book (Pavimento Térreo): stone paving, central
  * garden with pergola, pool complex next to the beach gate (adult pool,
@@ -267,26 +284,36 @@ function SiteGround() {
   return (
     <group>
       <Flat r={[262, BEACH_X, 37, 928]} y={0.01} color="#efe8d8" />
-      {/* central garden */}
-      <Flat r={[604, 860, 390, 560]} y={0.03} color="#8fbf7a" />
-      <Flat r={[560, 620, 320, 400]} y={0.03} color="#9cc788" />
-      <Flat r={[560, 620, 530, 610]} y={0.03} color="#9cc788" />
-      {/* pergola (caramanchão) */}
-      {[0, 1, 2, 3, 4].map((i) => <Block key={i} r={[610 + i * 14, 616 + i * 14, 372, 445]} y0={2.6} h={0.25} color={WOOD} />)}
-      {/* pool complex: long pool running from the garden to the beach gate */}
+      {/* central garden (Book render of the courtyard): lawns, stone path, dense frangipani and hedges */}
+      <Flat r={[560, 860, 392, 452]} y={0.03} color="#86b96d" />
+      <Flat r={[560, 860, 486, 560]} y={0.03} color="#86b96d" />
+      <Flat r={[560, 1140, 452, 486]} y={0.032} color="#f4eee2" />
+      <Flat r={[560, 1140, 336, 348]} y={0.033} color="#5f9a52" />
+      <Flat r={[560, 1140, 580, 592]} y={0.033} color="#5f9a52" />
+      {GARDEN_TREES.map(([x, y, sc], i) => <GTree key={`g${i}`} x={wx(x)} z={wz(y)} s={sc} />)}
+      {/* pergola (caramanchão) over the path */}
+      {[0, 1, 2, 3, 4, 5].map((i) => <Block key={i} r={[600 + i * 14, 606 + i * 14, 440, 498]} y0={2.6} h={0.25} color={WOOD} />)}
+      {[[600, 442], [600, 494], [676, 442], [676, 494]].map(([x, y], i) => <Block key={`pp${i}`} r={[x, x + 3, y, y + 3]} h={2.6} color="#f4f1ea" />)}
+      {/* pool complex next to the beach gate: island deck (NW), adult pool (E), lap lane (S), kids pool (N), spa (SE) */}
       <Flat r={[852, 1140, 362, 584]} y={0.035} color="#f7f2e8" />
-      <Flat r={[864, 1130, 374, 572]} y={0.06}>{water}</Flat>
-      <Flat r={[864, 1130, 500, 520]} y={0.07}><meshPhysicalMaterial color="#5fd8d2" roughness={0.05} clearcoat={1} /></Flat>
-      {/* wooden deck terrace with umbrellas (north side) and the kids pool */}
-      <Block r={[864, 985, 374, 462]} h={0.35} color="#d9b98a" roughness={0.7} />
-      {[[895, 400], [940, 395], [905, 440], [955, 440]].map(([x, y], i) => <Umbrella key={`pd${i}`} x={wx(x)} z={wz(y)} c="#f6f1e7" />)}
-      <Flat r={[1000, 1110, 380, 404]} y={0.075}><meshPhysicalMaterial color="#8be3dc" roughness={0.05} clearcoat={1} /></Flat>
-      {/* sun loungers along the south edge */}
-      {[880, 905, 930, 955, 980, 1005, 1030].map((x, i) => (
-        <mesh key={`sl${i}`} position={[wx(x), 0.25, wz(578)]} castShadow><boxGeometry args={[0.7, 0.2, 1.9]} /><meshStandardMaterial color="#1a9e9a" /></mesh>
+      <Flat r={[862, 1132, 372, 574]} y={0.06}>{water}</Flat>
+      <Flat r={[1040, 1120, 468, 500]} y={0.07}><meshPhysicalMaterial color="#6fdcd4" roughness={0.05} clearcoat={1} /></Flat>
+      <Flat r={[1036, 1124, 378, 402]} y={0.075}><meshPhysicalMaterial color="#8be3dc" roughness={0.05} clearcoat={1} /></Flat>
+      <Block r={[866, 1030, 376, 492]} h={0.45} color="#b98a5a" roughness={0.7} />
+      <Block r={[1030, 1034, 376, 410]} h={0.5} color="#d8d2c4" />
+      {/* cabana, umbrellas and trees on the deck island */}
+      <group position={[wx(990), 0.45, wz(460)]}>
+        <mesh position={[0, 1.4, 0]} castShadow><boxGeometry args={[3.2, 2.8, 3.2]} /><meshStandardMaterial color="#ffffff" transparent opacity={0.85} /></mesh>
+        <mesh position={[0, 3.05, 0]}><boxGeometry args={[3.6, 0.3, 3.6]} /><meshStandardMaterial color="#f2efe8" /></mesh>
+      </group>
+      {[[890, 395], [930, 392], [970, 398], [905, 440]].map(([x, y], i) => <Umbrella key={`pd${i}`} x={wx(x)} z={wz(y)} c="#f1e6d2" />)}
+      {[[950, 430], [1010, 405], [880, 470]].map(([x, y], i) => <GTree key={`dt${i}`} x={wx(x)} z={wz(y)} s={0.9} y0={0.45} />)}
+      {/* sun loungers on the south terrace */}
+      {[880, 902, 924, 946, 968, 990, 1012].map((x, i) => (
+        <mesh key={`sl${i}`} position={[wx(x), 0.25, wz(579)]} castShadow><boxGeometry args={[0.7, 0.2, 1.9]} /><meshStandardMaterial color="#1a9e9a" /></mesh>
       ))}
-      {/* spa pergola */}
-      {[0, 1, 2].map((i) => <Block key={`s${i}`} r={[1078 + i * 16, 1086 + i * 16, 520, 572]} y0={2.6} h={0.25} color={WOOD} />)}
+      {/* spa pergola over the south-east corner */}
+      {[0, 1, 2, 3].map((i) => <Block key={`s${i}`} r={[1066 + i * 16, 1072 + i * 16, 514, 574]} y0={2.6} h={0.25} color={WOOD} />)}
       {/* mini pitch and playground */}
       <Flat r={[262, 383, 559, 812]} y={0.03} color="#5fa860" />
       <Flat r={[262, 383, 470, 559]} y={0.03} color="#9cc788" />
@@ -300,7 +327,7 @@ function SiteGround() {
  * Floor slabs with balcony overhang and the wood-clad slab edges seen in the
  * renders, plus planted roof terraces on top of each stack.
  */
-function Slabs({ units }: { units: Unit[] }) {
+function Slabs({ units, selected }: { units: Unit[]; selected: string | null }) {
   const items = useMemo(() => {
     const top: Record<string, number> = {};
     const out: { pos: string; andar: number; duplex: boolean }[] = [];
@@ -331,7 +358,10 @@ function Slabs({ units }: { units: Unit[] }) {
         const w = (x1 - x0) * PX, d = (y1 - y0) * PX;
         const at: [number, number, number] = [wx((x0 + x1) / 2), n * FLOOR_H + 0.3, wz((y0 + y1) / 2)];
         // stacks that stop below the full height carry the solarium of the unit above (Book, 4th/5th floor plans)
-        return n < 6 ? <Rooftop key={`r${pos}`} at={at} w={w} d={d} north={at[2] < 0} /> : <Roof key={`r${pos}`} at={at} w={w} d={d} />;
+        // a duplex penthouse (type 6) owns the solarium on its own roof
+        const owner = units.find((u) => u.apto.slice(1) === pos && u.andar === n - 1 && u.categoria === "Cobertura" && u.tipo === 6);
+        const tint = owner && owner.status === "disponivel" ? (owner.id === selected ? SEA : GOLD) : undefined;
+        return n < 6 ? <Rooftop key={`r${pos}`} at={at} w={w} d={d} north={at[2] < 0} tint={tint} /> : <Roof key={`r${pos}`} at={at} w={w} d={d} />;
       })}
     </group>
   );
@@ -355,13 +385,13 @@ function Roof({ at, w, d }: { at: [number, number, number]; w: number; d: number
  * the perimeter, quarter-round wooden deck with jacuzzi, loungers and an
  * outdoor dining table.
  */
-function Rooftop({ at, w, d, north }: { at: [number, number, number]; w: number; d: number; north: boolean }) {
+function Rooftop({ at, w, d, north, tint }: { at: [number, number, number]; w: number; d: number; north: boolean; tint?: string }) {
   const r = Math.min(w, d) * 0.42;
   const cx = w / 2 - 0.9, cz = (north ? -1 : 1) * (d / 2 - 0.9); // beach-side outer corner
   const t0 = north ? Math.PI : Math.PI / 2; // sector opens toward the deck
   return (
     <group position={at}>
-      <mesh receiveShadow><boxGeometry args={[w + 0.7, 0.3, d + 0.7]} /><meshStandardMaterial color="#cfd1ce" roughness={0.8} /></mesh>
+      <mesh receiveShadow><boxGeometry args={[w + 0.7, 0.3, d + 0.7]} /><meshStandardMaterial color={tint ?? "#cfd1ce"} roughness={0.8} emissive={tint ?? "#000"} emissiveIntensity={tint ? 0.25 : 0} /></mesh>
       {/* perimeter planters and glass parapet */}
       {[[0, d / 2, w + 0.6, 0.8], [0, -d / 2, w + 0.6, 0.8], [w / 2, 0, 0.8, d], [-w / 2, 0, 0.8, d]].map(([x, z, pw, pd], i) => (
         <mesh key={i} position={[x, 0.45, z]}><boxGeometry args={[pw, 0.6, pd]} /><meshStandardMaterial color={GREEN} roughness={1} /></mesh>
@@ -436,7 +466,6 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
     for (let z = -308; z <= 308; z += 14) out.push([shore - 22, z + (z % 28 ? 3 : 0), 8 + ((z / 14) % 3), z * 0.37]);
     // palm rows lining the pool courtyard and the beach gate (Book, ground floor plan)
     for (let x = 800; x <= 1130; x += 30) { out.push([wx(x), wz(343), 9 + ((x / 30) % 3), x]); out.push([wx(x), wz(585), 9 + ((x / 30) % 3), x + 1]); }
-    [[700, 450], [760, 520], [640, 540], [880, 560]].forEach(([x, y], i) => out.push([wx(x), wz(y), 8 + (i % 2), i]));
     return out;
   }, [shore]);
   const umbrellas = useMemo(() => {
@@ -508,7 +537,7 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
       {/* palms along the promenade and in the garden, umbrellas on the sand */}
       {palms.map(([x, z, h, r], i) => <Palm key={`p${i}`} x={x} z={z} h={h} r={r} />)}
       {umbrellas.map(([x, z], i) => <Umbrella key={`u${i}`} x={x} z={z} c={i % 3 ? "#f6f1e7" : "#1a9e9a"} />)}
-      <Slabs units={units} />
+      <Slabs units={units} selected={selected} />
       {/* lobby block under the back wing and lift cores */}
       {lobby.map(([x0, x1, y0, y1], i) => (
         <mesh key={`l${i}`} position={[wx((x0 + x1) / 2), 2, wz((y0 + y1) / 2)]}>
