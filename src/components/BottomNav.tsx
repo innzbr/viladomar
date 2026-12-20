@@ -23,12 +23,14 @@ export function BottomNav({ lang }: { lang: Locale }) {
   // Highlight the tab of the section in view while scrolling the home page.
   useEffect(() => {
     if (path !== home) return;
-    const ids = ["residencias", "maquete"];
+    // "projeto" is watched only to switch the highlight off once the 3D model scrolls away,
+    // so the Maquete tab never stays lit over the project photos below it.
+    const ids = ["residencias", "maquete", "projeto"];
     const els = ids.map((id) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
     const io = new IntersectionObserver(
       (entries) => {
         const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (vis) setSection(vis.target.id === "maquete" ? "model" : "units");
+        if (vis) setSection(vis.target.id === "maquete" ? "model" : vis.target.id === "residencias" ? "units" : "");
         else if (window.scrollY < 300) setSection("home");
       },
       { threshold: [0.25, 0.5] },
