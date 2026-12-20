@@ -44,6 +44,28 @@ function Box({ u, color, opacity, onSelect, selected, label }: { u: Unit; color:
   const iw = w - 1.8, id = d - 1.8;
   const bh = h;
   const hi = av || selected;
+  // back wing facing Av. João Maurício: solid white wall with a regular grid of punched windows (Book render)
+  if (!hi && ["12", "13", "14", "15"].includes(pos)) {
+    const nWin = Math.max(2, Math.round(d / 2.6));
+    return (
+      <group position={[wx((x0 + x1) / 2), y, wz((y0 + y1) / 2)]}>
+        <mesh castShadow receiveShadow>
+          <boxGeometry args={[w - 0.2, h + 0.32, d - 0.1]} />
+          <meshStandardMaterial color="#f7f5f0" roughness={0.85} />
+        </mesh>
+        {Array.from({ length: nWin }, (_, k) => (
+          <mesh key={k} position={[-w / 2 + 0.06, 0.15, -d / 2 + (d / nWin) * (k + 0.5)]}>
+            <boxGeometry args={[0.1, 1.45, 1.05]} />
+            <meshStandardMaterial color="#3d4a56" roughness={0.3} />
+          </mesh>
+        ))}
+        {/* recessed vertical strips between bays */}
+        <mesh position={[-w / 2 - 0.25, 0, d / 2 - 0.3]}><boxGeometry args={[0.5, h + 0.32, 0.6]} /><meshStandardMaterial color="#ffffff" roughness={0.8} /></mesh>
+        {/* wood/gold band crowning the facade */}
+        {u.andar === 5 && <mesh position={[-w / 2 - 0.05, h / 2 + 0.05, 0]}><boxGeometry args={[0.3, 0.55, d]} /><meshStandardMaterial color={WOOD} roughness={0.6} /></mesh>}
+      </group>
+    );
+  }
   return (
     <group position={[wx((x0 + x1) / 2), y, wz((y0 + y1) / 2)]}>
       <mesh
@@ -124,7 +146,7 @@ function buildCity(siteX0: number, siteX1: number, siteZ: number) {
   const blocks: { x0: number; x1: number; z0: number; z1: number }[] = [];
   const street = 14;
   const xs: [number, number][] = [[siteX0, siteX1]];
-  for (let x1 = siteX0 - street, i = 0; i < 6; i++) { const x0 = x1 - 62; xs.push([x0, x1]); x1 = x0 - street; }
+  for (let x1 = siteX0 - 24, i = 0; i < 6; i++) { const x0 = x1 - 62; xs.push([x0, x1]); x1 = x0 - street; }
   const zs: [number, number][] = [];
   for (let z0 = siteZ + street, i = 0; i < 6; i++) { const z1 = z0 + 70; zs.push([z0, z1]); zs.push([-z1, -z0]); z0 = z1 + street; }
   // along the beachfront the neighbouring lots touch the site on both sides (no side streets)
@@ -168,7 +190,7 @@ function buildCity(siteX0: number, siteX1: number, siteZ: number) {
       const cx = b.x0 + cw * (i + 0.5), cz = b.z0 + cd * (j + 0.5);
       if (empty) { for (let k = 0; k < 3; k++) trees.push({ x: cx + (r() - 0.5) * cw * 0.7, z: cz + (r() - 0.5) * cd * 0.7, s: 0.8 + r() * 0.6 }); continue; }
       const w = cw * (0.55 + r() * 0.3), d = cd * (0.55 + r() * 0.3);
-      const floors = inland < 90 ? 2 + Math.floor(r() * 4) : inland < 250 ? 8 + Math.floor(r() * 10) : 12 + Math.floor(r() * 18);
+      const floors = inland < 170 ? 2 + Math.floor(r() * 4) : inland < 250 ? 8 + Math.floor(r() * 10) : 12 + Math.floor(r() * 18);
       bldgs.push({ x: cx + (r() - 0.5) * (cw - w) * 0.6, z: cz + (r() - 0.5) * (cd - d) * 0.6, w, d, h: floors * 3.1, c: FACADES[Math.floor(r() * FACADES.length)] });
       if (r() < 0.7) trees.push({ x: cx + (cw / 2 - 3) * (r() < 0.5 ? -1 : 1), z: cz + (cd / 2 - 3) * (r() < 0.5 ? -1 : 1), s: 0.7 + r() * 0.6 });
     }
@@ -314,6 +336,13 @@ function SiteGround() {
       ))}
       {/* spa pergola over the south-east corner */}
       {[0, 1, 2, 3].map((i) => <Block key={`s${i}`} r={[1066 + i * 16, 1072 + i * 16, 514, 574]} y0={2.6} h={0.25} color={WOOD} />)}
+      {/* rear: entrance canopy, glazed lobby and garage on Av. João Maurício, garden strip with trees */}
+      <Block r={[365, 367, 430, 515]} h={3.2} color="#3d4a56" roughness={0.3} />
+      <Block r={[348, 368, 425, 520]} y0={3.4} h={0.4} color={WOOD} roughness={0.6} />
+      <Block r={[363, 366, 240, 290]} h={2.8} color="#2b2f33" />
+      <Flat r={[300, 352, 240, 300]} y={0.03} color="#c9c3b6" />
+      <Flat r={[268, 300, 60, 900]} y={0.03} color="#7fae66" />
+      {[90, 160, 330, 400, 860].map((y, i) => <GTree key={`rt${i}`} x={wx(284)} z={wz(y)} s={1.1} />)}
       {/* mini pitch and playground */}
       <Flat r={[262, 383, 559, 812]} y={0.03} color="#5fa860" />
       <Flat r={[262, 383, 470, 559]} y={0.03} color="#9cc788" />
@@ -361,6 +390,7 @@ function Slabs({ units, selected }: { units: Unit[]; selected: string | null }) 
         // a duplex penthouse (type 6) owns the solarium on its own roof
         const owner = units.find((u) => u.apto.slice(1) === pos && u.andar === n - 1 && u.categoria === "Cobertura" && u.tipo === 6);
         const tint = owner && owner.status === "disponivel" ? (owner.id === selected ? SEA : GOLD) : undefined;
+        if (["12", "13", "14", "15"].includes(pos)) return <PlainRoof key={`r${pos}`} at={at} w={w} d={d} />;
         return n < 6 ? <Rooftop key={`r${pos}`} at={at} w={w} d={d} north={at[2] < 0} tint={tint} /> : <Roof key={`r${pos}`} at={at} w={w} d={d} />;
       })}
     </group>
@@ -455,6 +485,17 @@ function CameraRig({ target }: { target: Unit | null }) {
     if (a.t < 1) invalidate(); else anim.current = null;
   });
   return null;
+}
+
+/** Back wing roof: plain light-beige slab with plant rooms, as in the rear render. */
+function PlainRoof({ at, w, d }: { at: [number, number, number]; w: number; d: number }) {
+  return (
+    <group position={at}>
+      <mesh receiveShadow><boxGeometry args={[w + 0.3, 0.3, d + 0.2]} /><meshStandardMaterial color="#d9cfbb" roughness={0.95} /></mesh>
+      <mesh position={[-w / 2 + 0.1, 0.35, 0]}><boxGeometry args={[0.25, 0.4, d]} /><meshStandardMaterial color={WOOD} /></mesh>
+      <mesh position={[w * 0.1, 0.7, d * 0.1]} castShadow><boxGeometry args={[3.2, 1.1, 2.4]} /><meshStandardMaterial color="#eeeae2" /></mesh>
+    </group>
+  );
 }
 
 export default function Model3D({ units, highlight, selected, onSelect, labels }: Props) {
@@ -552,6 +593,11 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
             <boxGeometry args={[(x1 - x0) * PX - 1.8, FLOOR_H * 6 + 0.3, (y1 - y0) * PX - 1.8]} />
             <meshStandardMaterial color="#f6f3ec" roughness={0.85} />
           </mesh>
+          {/* stair and lift tower above the roof */}
+          <mesh position={[-(x1 - x0) * PX * 0.18, FLOOR_H * 6 + 2.2, 0]} castShadow>
+            <boxGeometry args={[(x1 - x0) * PX * 0.45, 4.2, (y1 - y0) * PX * 0.55]} />
+            <meshStandardMaterial color="#f6f3ec" roughness={0.85} />
+          </mesh>
           {Array.from({ length: 6 }, (_, k) => (
             <group key={k}>
               <mesh position={[0, k * FLOOR_H + 0.6 + FLOOR_H * 0.45, 0]}>
@@ -564,7 +610,7 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
               </mesh>
             </group>
           ))}
-          <Roof at={[0, 6 * FLOOR_H + 0.3, 0]} w={(x1 - x0) * PX} d={(y1 - y0) * PX} />
+          <PlainRoof at={[0, 6 * FLOOR_H + 0.3, 0]} w={(x1 - x0) * PX} d={(y1 - y0) * PX} />
         </group>
       ))}
       {units.map((u) => {
