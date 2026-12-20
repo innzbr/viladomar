@@ -125,15 +125,40 @@ function buildCity(siteX0: number, siteX1: number, siteZ: number) {
   const street = 14;
   const xs: [number, number][] = [[siteX0, siteX1]];
   for (let x1 = siteX0 - street, i = 0; i < 6; i++) { const x0 = x1 - 62; xs.push([x0, x1]); x1 = x0 - street; }
-  const zs: [number, number][] = [[-siteZ, siteZ]];
+  const zs: [number, number][] = [];
   for (let z0 = siteZ + street, i = 0; i < 6; i++) { const z1 = z0 + 70; zs.push([z0, z1]); zs.push([-z1, -z0]); z0 = z1 + street; }
-  for (const [x0, x1] of xs) for (const [z0, z1] of zs) {
-    if (x0 === siteX0 && z0 === -siteZ) continue; // the Vila do Mar site itself
-    blocks.push({ x0, x1, z0, z1 });
-  }
+  // along the beachfront the neighbouring lots touch the site on both sides (no side streets)
+  const zsBeach: [number, number][] = [];
+  for (let z0 = siteZ, i = 0; i < 7; i++) { const z1 = z0 + 84; zsBeach.push([z0, z1]); zsBeach.push([-z1, -z0]); z0 = z1; }
+  xs.forEach(([x0, x1], c) => {
+    for (const [z0, z1] of c === 0 ? zsBeach : zs) {
+      blocks.push({ x0, x1, z0, z1 });
+    }
+    if (c > 0) blocks.push({ x0, x1, z0: -siteZ, z1: siteZ });
+  });
   const bldgs: Bldg[] = [];
   const trees: Tree[] = [];
+  const houses: { x: number; z: number; w: number; d: number }[] = [];
+  const lawns: { x0: number; x1: number; z0: number; z1: number }[] = [];
+  const W = siteX1 - siteX0;
   for (const b of blocks) {
+    // immediate side neighbours, as seen in the Book's aerial photo of the beachfront
+    if (b.x0 === siteX0 && b.z0 === siteZ) {
+      // south: a house with tiled roof right next to the site, then low white buildings
+      houses.push({ x: siteX1 - 18, z: siteZ + 9, w: 14, d: 13 });
+      trees.push({ x: siteX1 - 6, z: siteZ + 4, s: 1 }, { x: siteX1 - 30, z: siteZ + 14, s: 0.9 });
+      bldgs.push({ x: siteX0 + W * 0.3, z: siteZ + 10, w: W * 0.4, d: 16, h: 2 * 3.1, c: "#ecebe6" });
+      bldgs.push({ x: siteX0 + W * 0.55, z: siteZ + 38, w: W * 0.75, d: 22, h: 4 * 3.1, c: "#f0efea" });
+      bldgs.push({ x: siteX0 + W * 0.5, z: siteZ + 68, w: W * 0.7, d: 20, h: 3 * 3.1, c: "#e3e6e8" });
+      continue;
+    }
+    if (b.x0 === siteX0 && b.z1 === -siteZ) {
+      // north: an open grass lot, then small houses and a mid-rise
+      lawns.push({ x0: siteX0, x1: siteX1, z0: -siteZ - 46, z1: -siteZ });
+      houses.push({ x: siteX1 - 16, z: -siteZ - 55, w: 12, d: 12 }, { x: siteX1 - 40, z: -siteZ - 56, w: 11, d: 12 }, { x: siteX1 - 16, z: -siteZ - 70, w: 12, d: 11 });
+      bldgs.push({ x: siteX0 + W * 0.3, z: -siteZ - 64, w: W * 0.4, d: 22, h: 6 * 3.1, c: "#dcdfe0" });
+      continue;
+    }
     const inland = siteX1 - (b.x0 + b.x1) / 2; // metres from the avenue
     const cols = b.x1 - b.x0 > 80 ? 3 : 2;
     const rows = 2;
@@ -143,14 +168,14 @@ function buildCity(siteX0: number, siteX1: number, siteZ: number) {
       const cx = b.x0 + cw * (i + 0.5), cz = b.z0 + cd * (j + 0.5);
       if (empty) { for (let k = 0; k < 3; k++) trees.push({ x: cx + (r() - 0.5) * cw * 0.7, z: cz + (r() - 0.5) * cd * 0.7, s: 0.8 + r() * 0.6 }); continue; }
       const w = cw * (0.55 + r() * 0.3), d = cd * (0.55 + r() * 0.3);
-      const floors = inland < 90 ? 3 + Math.floor(r() * 5) : inland < 250 ? 8 + Math.floor(r() * 10) : 12 + Math.floor(r() * 18);
+      const floors = inland < 90 ? 2 + Math.floor(r() * 4) : inland < 250 ? 8 + Math.floor(r() * 10) : 12 + Math.floor(r() * 18);
       bldgs.push({ x: cx + (r() - 0.5) * (cw - w) * 0.6, z: cz + (r() - 0.5) * (cd - d) * 0.6, w, d, h: floors * 3.1, c: FACADES[Math.floor(r() * FACADES.length)] });
       if (r() < 0.7) trees.push({ x: cx + (cw / 2 - 3) * (r() < 0.5 ? -1 : 1), z: cz + (cd / 2 - 3) * (r() < 0.5 ? -1 : 1), s: 0.7 + r() * 0.6 });
     }
     // street trees along the block edges
     for (let z = b.z0 + 6; z < b.z1 - 4; z += 16) { trees.push({ x: b.x0 + 2, z, s: 0.9 }); trees.push({ x: b.x1 - 2, z, s: 0.9 }); }
   }
-  return { blocks, bldgs, trees };
+  return { blocks, bldgs, trees, houses, lawns };
 }
 
 function Building({ b }: { b: Bldg }) {
@@ -171,6 +196,19 @@ function Building({ b }: { b: Bldg }) {
       <mesh position={[0, b.h + 0.6, 0]}>
         <boxGeometry args={[b.w * 0.35, 1.2, b.d * 0.35]} />
         <meshStandardMaterial color="#cfc9bd" />
+      </mesh>
+    </group>
+  );
+}
+
+/** Two-storey house with a terracotta hip roof. */
+function House({ x, z, w, d }: { x: number; z: number; w: number; d: number }) {
+  return (
+    <group position={[x, 0, z]}>
+      <mesh position={[0, 3, 0]} castShadow receiveShadow><boxGeometry args={[w, 6, d]} /><meshStandardMaterial color="#f3efe6" roughness={0.9} /></mesh>
+      <mesh position={[0, 7.4, 0]} rotation-y={Math.PI / 4} scale={[w / Math.SQRT2 / 1, 1, d / Math.SQRT2 / 1]} castShadow>
+        <coneGeometry args={[1.05, 2.8, 4]} />
+        <meshStandardMaterial color="#d9744a" roughness={0.8} flatShading />
       </mesh>
     </group>
   );
@@ -460,6 +498,13 @@ export default function Model3D({ units, highlight, selected, onSelect, labels }
       ))}
       {city.bldgs.map((b, i) => <Building key={`bd${i}`} b={b} />)}
       {city.trees.map((t, i) => <Tree3 key={`t${i}`} t={t} />)}
+      {city.houses.map((hs, i) => <House key={`h${i}`} {...hs} />)}
+      {city.lawns.map((l, i) => (
+        <mesh key={`lw${i}`} rotation-x={-Math.PI / 2} position={[(l.x0 + l.x1) / 2, 0.03, (l.z0 + l.z1) / 2]} receiveShadow>
+          <planeGeometry args={[l.x1 - l.x0, l.z1 - l.z0]} />
+          <meshStandardMaterial color="#79b05e" roughness={1} />
+        </mesh>
+      ))}
       {/* palms along the promenade and in the garden, umbrellas on the sand */}
       {palms.map(([x, z, h, r], i) => <Palm key={`p${i}`} x={x} z={z} h={h} r={r} />)}
       {umbrellas.map(([x, z], i) => <Umbrella key={`u${i}`} x={x} z={z} c={i % 3 ? "#f6f1e7" : "#1a9e9a"} />)}
